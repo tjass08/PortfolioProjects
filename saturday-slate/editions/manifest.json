@@ -103,6 +103,20 @@
         {"game": "Kansas State @ Iowa State", "pick": "Iowa State 24-21", "confidence": 51},
         {"game": "Falcons @ Vikings", "pick": "Vikings 27-20", "confidence": 58}
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "week": "Week 14",
+      "weekend": "Dec 4-7, 2026",
+      "file": "2026-12-03-week14.html",
+      "note": "Championship weekend. Iowa (10-2) routed Nebraska 31-7 and jumped to No. 10 in the penultimate CFP rankings (No. 11 AP) — projected INTO the 12-team Playoff for the first time (near-100% per sportsbooks); regular season done, idle, awaiting its seed (bracket revealed Sun Dec 6). Iowa State finished 6-6 and bowl-eligible after a 38-20 Farmageddon win over Kansas State. Vikings bounced back 28-14 over Atlanta (8-3, tied for 2nd in the NFC North). Iowa HS offseason (Dowling Catholic repeated as 5A champ). GOTW Georgia vs Texas (final-ever SEC Championship); the conference title games headline.",
+      "picks": [
+        {"game": "Texas Tech vs Utah (Big 12 title)", "pick": "Utah 28-24", "confidence": 54},
+        {"game": "Wake Forest vs Miami (ACC title)", "pick": "Miami 30-24", "confidence": 55},
+        {"game": "Texas vs Georgia (SEC title)", "pick": "Georgia 27-23", "confidence": 55},
+        {"game": "UCLA vs Indiana (Big Ten title)", "pick": "Indiana 27-20", "confidence": 57},
+        {"game": "Panthers @ Vikings", "pick": "Vikings 27-17", "confidence": 62}
+      ]
     }
   ]
 }
