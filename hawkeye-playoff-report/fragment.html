@@ -1,0 +1,698 @@
+<title>Hawkeye Playoff Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: black-and-gold hero, Iowa's road and calendar, a style map of all 13 teams, the hunches fact-checked, Iowa's own profile, then one scouting card per team. Same type and cool neutrals as the Saturday Slate. */
+:root{
+  --ground:#E8EBF0; --surface:#FFFFFF; --surface-2:#F2F4F8;
+  --ink:#141A24; --ink-soft:#39424F; --muted:#5F6977; --line:#D6DBE3; --line-soft:#E4E8EE;
+  --accent:#A9791A; --accent-2:#7A5610; --accent-fill:#F1D089; --accent-ink:#3D2C00;
+  --gold:#FFCD00; --hero-bg:#0D0D0F; --hero-line:transparent; --on-hero:#F2F4F8; --on-hero-soft:#D2D9E4; --on-hero-mut:#A3ADBB;
+  --good:#1F7A4D; --live:#C81E2B; --toss:#1F6FB0; --orange:#B8500A; --pt-stroke:#0D0D0F;
+  --shadow-sm:0 1px 2px rgba(16,22,34,.06); --shadow:0 1px 2px rgba(16,22,34,.05),0 10px 30px rgba(16,22,34,.07);
+  --radius:12px; --radius-sm:8px;
+  --font-display:'Oswald','Arial Narrow',sans-serif;
+  --font-body:'Libre Franklin',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --ground:#0A0E15; --surface:#131A25; --surface-2:#1A2331;
+  --ink:#EEF2F7; --ink-soft:#C6CEDA; --muted:#93A0B1; --line:#28323F; --line-soft:#1F2937;
+  --accent:#E7B44E; --accent-2:#F2C86A; --accent-fill:#4A3A10; --accent-ink:#F5DFA6;
+  --hero-bg:#11141B; --hero-line:#28323F;
+  --good:#3FBB7C; --live:#F0555F; --toss:#5AA2E6; --orange:#F08A4B; --pt-stroke:#FFFFFF;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5); --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.5);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --ground:#0A0E15; --surface:#131A25; --surface-2:#1A2331;
+  --ink:#EEF2F7; --ink-soft:#C6CEDA; --muted:#93A0B1; --line:#28323F; --line-soft:#1F2937;
+  --accent:#E7B44E; --accent-2:#F2C86A; --accent-fill:#4A3A10; --accent-ink:#F5DFA6;
+  --hero-bg:#11141B; --hero-line:#28323F;
+  --good:#3FBB7C; --live:#F0555F; --toss:#5AA2E6; --orange:#F08A4B; --pt-stroke:#FFFFFF;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5); --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--ground);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ground)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4,h5{margin:0;font-family:var(--font-display);font-weight:600;letter-spacing:.01em;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:4px}
+.tnum,.mono-n{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-width:0;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.brand svg{width:19px;height:19px;flex:none;color:var(--accent-2)}
+.brand b{color:var(--accent-2)}
+.asof{font-family:var(--font-mono);font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:999px;box-shadow:var(--shadow-sm)}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn svg{width:16px;height:16px}
+.sun{display:none}.moon{display:block}
+:root[data-theme="dark"] .sun{display:block}:root[data-theme="dark"] .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sun{display:block}:root:not([data-theme="light"]) .moon{display:none}}
+@media (max-width:560px){.asof{display:none}}
+
+/* hero */
+.hero{margin-top:18px;background:var(--hero-bg);border:1px solid var(--hero-line);color:var(--on-hero);border-radius:var(--radius);padding:26px 22px 24px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--gold)}
+.kicker{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:600;color:var(--gold)}
+.hero h1{font-weight:700;text-transform:uppercase;font-size:clamp(34px,8.6vw,66px);line-height:.95;margin:8px 0 14px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lede{max-width:64ch;color:var(--on-hero-soft);font-size:15.5px;margin-bottom:16px}
+.hero .lede b{color:#fff}
+.notice{display:flex;gap:10px;align-items:flex-start;background:rgba(255,205,0,.1);border:1px solid rgba(255,205,0,.35);border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;color:var(--on-hero-soft);margin-bottom:18px;max-width:72ch}
+.notice b{color:var(--gold)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;border-top:1px solid rgba(255,255,255,.16);padding-top:16px;margin-bottom:6px}
+.hs .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.13em;color:var(--on-hero-mut)}
+.hs .v{font-family:var(--font-mono);font-size:19px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.hs .v small{font-size:11px;font-weight:400;color:var(--on-hero-mut)}
+@media (max-width:640px){.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* sections */
+.sec{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-size:23px;text-transform:uppercase}
+.sec-head .note{font-size:12.5px;color:var(--muted)}
+.rule{flex:1;height:1px;background:var(--line);min-width:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px 18px}
+
+/* hunches checked */
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.check{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px 15px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.check .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.check .claim{font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.1}
+.check p{font-size:13px;color:var(--ink-soft)}
+.check p b{color:var(--ink)}
+.verdict{align-self:flex-start;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:3px 9px;border-radius:999px}
+.verdict.yes{color:var(--good);background:color-mix(in srgb,var(--good) 15%,transparent)}
+.verdict.part{color:var(--accent-2);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.verdict.surprise{color:var(--toss);background:color-mix(in srgb,var(--toss) 15%,transparent)}
+
+/* style map */
+.chart-card{padding:14px 14px 12px}
+.chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart-scroll svg{display:block;min-width:600px;width:100%;height:auto}
+.chart text{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
+.chart .lab{font-size:12px;fill:var(--ink);font-weight:600}
+.chart .lab.iowa{font-size:13px;font-weight:700}
+.chart .quad{font-family:var(--font-display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;fill:var(--muted);opacity:.85}
+.chart .axis{stroke:var(--line);stroke-width:1}
+.chart .grid{stroke:var(--line-soft);stroke-width:1}
+.chart .split{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;opacity:.55}
+.chart a{cursor:pointer}
+.chart a:hover circle{stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-soft);padding:8px 4px 2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.chart-note{font-size:11.5px;color:var(--muted);padding:6px 4px 0}
+
+/* road */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:var(--shadow-sm)}
+.tab[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A1204}
+.road{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.road{grid-template-columns:1fr}}
+.road h3{font-size:20px;text-transform:uppercase;margin-bottom:8px}
+.road .steps{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:0}
+.road .steps li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line-soft);font-size:13.5px}
+.road .steps li:first-child{border-top:0}
+.road .steps .w{font-family:var(--font-mono);font-size:11px;color:var(--accent-2);font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding-top:3px}
+.road .steps b{color:var(--ink)}
+.road .opp{display:flex;gap:11px;align-items:center;margin:2px 0 4px}
+.road .why{font-size:13.5px;color:var(--ink-soft)}
+.take{border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 6px 6px 0;padding:9px 12px;font-size:12.5px;color:var(--ink-soft);margin-top:12px}
+.take b{color:var(--ink)}
+.cal{list-style:none;margin:0;padding:0}
+.cal li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line-soft);font-size:13.5px}
+.cal li:first-child{border-top:0;padding-top:0}
+.cal .d{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent-2)}
+.cal .d small{display:block;font-weight:400;color:var(--muted);font-size:10.5px}
+.cal .e b{color:var(--ink)}
+.cal .e span{color:var(--muted);font-size:12.5px}
+
+/* iowa profile */
+.iowa{border:1px solid var(--line);border-left:5px solid var(--gold);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 9%,var(--surface)),var(--surface))}
+.iowa-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+@media (max-width:820px){.iowa-grid{grid-template-columns:1fr}}
+.iowa .vibe{font-size:23px;margin:2px 0 8px}
+.iowa h4{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-2);margin:14px 0 6px}
+.iowa ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.iowa li{position:relative;padding-left:15px;font-size:13.5px;color:var(--ink-soft)}
+.iowa li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;background:var(--accent);border-radius:1px;transform:rotate(45deg)}
+.iowa li b{color:var(--ink)}
+
+/* filters + team cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chipbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow-sm)}
+.chipbtn .n{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-left:6px}
+.chipbtn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A1204}
+.chipbtn[aria-pressed="true"] .n{color:#3D2C00}
+.group{margin-top:24px}
+.group-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.group-h h3{font-size:16px;text-transform:uppercase;letter-spacing:.07em}
+.group-h span{font-size:12.5px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+.team{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.team-top{height:5px;background:var(--tc,var(--muted))}
+.team-in{padding:14px 15px 15px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.t-head{display:flex;gap:11px;align-items:flex-start;min-width:0}
+.monogram{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--tc,#444);color:var(--ti,#fff);font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:.02em}
+.t-name{font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.05;text-transform:uppercase}
+.t-meta{display:flex;flex-wrap:wrap;gap:5px 7px;align-items:center;margin-top:5px;font-size:12px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line-soft);white-space:nowrap}
+.chip.rank{background:var(--gold);color:#1A1204;border-color:transparent}
+.chip.path{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-2);border-color:transparent}
+.vibe{font-family:var(--font-display);font-size:19px;line-height:1.18;font-weight:500;text-wrap:balance}
+.known{font-size:13.5px;color:var(--ink-soft)}
+.known b{color:var(--ink)}
+.statline{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--surface-2);border-radius:var(--radius-sm);padding:8px 10px;min-width:0}
+.stat .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.stat .n{font-family:var(--font-mono);font-weight:600;font-size:19px;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .r{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.facts{margin:0;border-top:1px solid var(--line-soft)}
+.fact{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.fact dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;padding-top:2px}
+.fact dd{margin:0;color:var(--ink-soft)}
+.fact dd b{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+.two h5{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.two .up h5{color:var(--good)}.two .down h5{color:var(--live)}
+.two ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.two li{position:relative;padding-left:12px;font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+.two li::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%}
+.two .up li::before{background:var(--good)}.two .down li::before{background:var(--live)}
+.rep{border-left:3px solid var(--toss);background:var(--surface-2);border-radius:0 6px 6px 0;padding:9px 11px;font-size:12.5px;color:var(--ink-soft)}
+.rep b{color:var(--ink)}
+.iowa-read{background:var(--surface-2);border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;color:var(--ink-soft);display:flex;flex-direction:column;gap:6px}
+.iowa-read .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.iowa-read .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--accent-2)}
+.fit{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px}
+.fit.mud{color:var(--good);background:color-mix(in srgb,var(--good) 15%,transparent)}
+.fit.track{color:var(--live);background:color-mix(in srgb,var(--live) 14%,transparent)}
+.fit.hard{color:var(--toss);background:color-mix(in srgb,var(--toss) 15%,transparent)}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.mini{font-size:13px;color:var(--ink-soft)}
+.mini b{color:var(--ink)}
+.empty{grid-column:1/-1;color:var(--muted);font-size:13px;padding:10px 0}
+.lnk{color:var(--accent-2);font-weight:600;font-size:12.5px;text-underline-offset:2px;text-decoration-thickness:1px}
+
+/* footer */
+.foot{margin:40px 0 34px}
+.foot .card{font-size:12px;color:var(--muted);line-height:1.6}
+.foot h3{font-size:14px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin-bottom:8px}
+.foot b{color:var(--ink-soft)}
+.foot p+p{margin-top:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3.5 12c0-4 3.2-8.5 8.5-8.5S20.5 8 20.5 12 17.3 20.5 12 20.5 3.5 16 3.5 12Z"/><path d="M8.5 8.5 15.5 15.5M15.5 8.5 8.5 15.5" stroke-width="1.3"/><path d="M9.6 12h4.8M12 9.6v4.8" stroke-width="1.1"/></svg>
+      <span>Hawkeye <b>Playoff</b> Report</span>
+    </div>
+    <span class="asof">Built Sat, Dec 5, 2026 · before Selection Sunday</span>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark" title="Switch theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="kicker">Iowa · College Football Playoff · Scouting report</div>
+    <h1 id="hero-h">Iowa is in. <em>Here is who they could draw.</em></h1>
+    <p class="lede">The Hawkeyes are 10–2 and No. 10 in the committee's last rankings, projected into the 12-team field for the first time. This report sizes up every team Iowa could meet. For each one: what it is known for, who plays quarterback, what the offense and defense really produce, and how the matchup looks from Iowa's side.</p>
+    <div class="notice"><span><b>Still open.</b> The ACC, SEC and Big Ten title games were not final in my sources when I built this page, and the bracket becomes official Sunday, Dec. 6, around 11 a.m. CT on ESPN. Seeds and opponents below are projections.</span></div>
+    <div class="hero-stats">
+      <div class="hs"><div class="k">Points allowed</div><div class="v">11.8 <small>per game · 1st of 138</small></div></div>
+      <div class="hs"><div class="k">Points scored</div><div class="v">28.6 <small>per game · 60th</small></div></div>
+      <div class="hs"><div class="k">Win streak</div><div class="v">5 <small>147–41 combined</small></div></div>
+      <div class="hs"><div class="k">Committee rank</div><div class="v">No. 10 <small>AP No. 11</small></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="road" aria-labelledby="road-h">
+    <div class="sec-head"><h2 id="road-h">Iowa's road</h2><span class="note">Pick a scenario. Seeds lock on Sunday.</span><span class="rule"></span></div>
+    <div class="tabs" id="roadTabs" role="group" aria-label="Seed scenarios"></div>
+    <div class="road">
+      <div class="card" id="roadPanel" aria-live="polite"></div>
+      <div class="card"><h3 style="font-size:16px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px">Calendar</h3><ul class="cal" id="cal"></ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="map" aria-labelledby="map-h">
+    <div class="sec-head"><h2 id="map-h">Style map</h2><span class="note">Points scored vs. points allowed, regular season</span><span class="rule"></span></div>
+    <div class="card chart-card">
+      <div class="chart-scroll"><svg class="chart" id="chart" viewBox="0 0 660 430" role="img" aria-label="Scatter chart of points scored per game against points allowed per game for the 13 teams in this report. Iowa sits alone at the top left: fewest points allowed, among the fewest scored."></svg></div>
+      <div class="legend" id="legend"></div>
+      <p class="chart-note">Tap a dot to jump to that team's card. Dashed lines are rough dividers, not national averages. Miami's allowed figure and Notre Dame's are approximate (sources differ by a few tenths).</p>
+    </div>
+  </section>
+
+  <section class="sec" id="checks" aria-labelledby="checks-h">
+    <div class="sec-head"><h2 id="checks-h">Your hunches, checked</h2><span class="note">What you heard vs. what the numbers say</span><span class="rule"></span></div>
+    <div class="checks" id="checkGrid"></div>
+  </section>
+
+  <section class="sec" id="hawkeyes" aria-labelledby="hawk-h">
+    <div class="sec-head"><h2 id="hawk-h">The Hawkeyes</h2><span class="note">Where Iowa is strong, and what has to go right</span><span class="rule"></span></div>
+    <div class="card iowa" id="iowaCard"></div>
+  </section>
+
+  <section class="sec" id="teams" aria-labelledby="teams-h">
+    <div class="sec-head"><h2 id="teams-h">Team by team</h2><span class="note">Every card has the same layout</span><span class="rule"></span></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter teams by style"></div>
+    <div id="groups"></div>
+  </section>
+
+  <section class="sec" id="outside" aria-labelledby="out-h">
+    <div class="sec-head"><h2 id="out-h">Just outside the field</h2><span class="note">The two teams most likely to crash it</span><span class="rule"></span></div>
+    <div class="card"><div class="minis" id="minis"></div></div>
+  </section>
+
+  <footer class="foot">
+    <div class="card">
+      <h3>How to read this</h3>
+      <p><b>Numbers.</b> Scoring figures come from Sports-Reference, CFBStats, Georgia's and Utah's own stat pages, NBC Sports and AP reporting. They cover the regular season, and ranks can differ by a spot between sources. Texas Tech's figures are from before the Big 12 title game. Where sources disagreed and I could not settle it, I left the number out or marked it approximate.</p>
+      <p><b>Vibes.</b> The one-line vibes, strengths and soft spots summarize how national and beat coverage describes each team, checked against the numbers. The "Iowa read" boxes and the style labels (mud fight, track meet, hardest draw) are my own calls, not predictions or betting advice.</p>
+      <p><b>Not final.</b> Projected seeds follow the committee's Dec. 1 order and the bracket projections published since. Saturday's title games can reshuffle all of it. The official bracket is Sunday.</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* ============================================================================
+   HAWKEYE PLAYOFF REPORT: data. Built Sat Dec 5, 2026, before Selection Sunday.
+   o/d = points scored / allowed per game (regular season). Ranks are of 138 FBS teams.
+   fit: mud = style matches Iowa's, track = shootout risk, hard = toughest draw on paper.
+   ============================================================================ */
+
+const STYLES = {
+  def: { label: "Defense leads", color: "var(--toss)" },
+  off: { label: "Offense leads", color: "var(--orange)" },
+  bal: { label: "Balanced",      color: "var(--good)" },
+};
+const FIT = { mud: "Mud fight", track: "Track meet", hard: "Hardest draw" };
+
+const IOWA = {
+  name: "Iowa Hawkeyes", rec: "10–2 (7–2 Big Ten)", coach: "Kirk Ferentz",
+  vibe: `The best defense in the country, with an offense that finally plays clean.`,
+  lead: `Iowa allows 11.8 points a game, first of 138. Before the Nebraska game it was also fourth against the run (78.5 yards a game), fourth in the red zone and first in defensive EPA per carry. The offense scores 28.6 (60th), and the strength of schedule ranks 43rd. Iowa has won five straight by a combined 147–41.`,
+  facts: [
+    [`Quarterback`, `<b>Hank Brown.</b> In the three games before Nebraska he went 56 of 74 (75.7%) with six total touchdowns and one interception. Against Nebraska: 13 of 18 for 173 yards and a touchdown, plus three rushing touchdowns. The low point was Ohio State, 12 of 27 for 132 yards and two turnovers. Jeremy Hecklinski started at Washington when Brown missed time with an upper-body injury.`],
+    [`Run game`, `<b>L.J. Phillips Jr.</b> (154 yards at Illinois) and <b>Xavier Williams</b> share the carries since leading rusher Kamari Moulton was lost for the season against Minnesota.`],
+    [`Defense`, `Linebacker Cam Buffington leads in tackles for loss and end Joseph Anderson in sacks (four, as of the previews). The unit has shut out opponents in the second half three games running.`],
+    [`Losses`, `Ohio State 31–14 at Kinnick, and Minnesota 13–10 on a walk-off field goal.`],
+  ],
+  needs: [
+    `<b>Keep the game short.</b> Win field position, run the ball and let the defense work. That is how Iowa wins every week.`,
+    `<b>Hold up against star receivers.</b> Sports Illustrated's Iowa writers call this the one crack in the defense: it has shown trouble against star wide receivers and high-level passing attacks.`,
+    `<b>Brown stays clean.</b> He has been efficient lately. Two turnovers is how the Ohio State game got away.`,
+    `<b>Replace Moulton by committee.</b> Phillips and Williams have to carry the load against top defenses.`,
+  ],
+};
+
+const CHECKS = [
+  { who: "Tennessee", claim: "“Good defense, mid offense, like a typical Iowa team.”", v: "yes", vl: "Holds up", k: "tenn",
+    text: `The Vols allow <b>14.0 points a game (6th)</b> and set a program record with <b>51 sacks</b>, the most in the country. They score <b>30.6 (41st)</b>. One rating service has their defense first nationally and their offense 42nd.` },
+  { who: "Texas Tech quarterback", claim: "“Shifty, a good scrambler.”", v: "yes", vl: "Holds up", k: "tech",
+    text: `<b>Thomas Castellanos</b> is a dual-threat. His 37-yard scramble set up a red-zone trip against Utah. He joined the team in August after an injunction cleared him to play.` },
+  { who: "Texas Tech defense", claim: "“Kind of trash, even if the numbers don't say it.”", v: "part", vl: "Mostly holds up", k: "tech",
+    text: `The numbers mostly agree. Tech allows <b>23.4 points (60th)</b> and about <b>278 passing yards</b> a game, and one snapshot has total defense near 120th. It survives on takeaways: <b>six pick-sixes</b>, a Big 12 record. It also gave up 20 straight points to Utah and lost a 19-point lead.` },
+  { who: "Wake Forest", claim: "The team nobody sees coming.", v: "surprise", vl: "Bigger than the name", k: "wake",
+    text: `Wake scores <b>43.3 a game, first in the country</b>. Since early October the defense has allowed <b>9.3</b>, the lowest in the nation, per AP. It is also Iowa's most likely first-round opponent.` },
+  { who: "Texas", claim: "Arch Manning's offense.", v: "surprise", vl: "It's the defense", k: "texas",
+    text: `Texas allows <b>15.6 points (10th)</b> and scores <b>30.2 (42nd)</b>, against the toughest schedule in the country. The name says offense. The numbers say Iowa with more talent.` },
+];
+
+const TEAMS = [
+  /* ---------- possible first-round hosts ---------- */
+  { k: "wake", name: "Wake Forest", mono: "WF", tc: "#1D1D1D", ti: "#D8B35A", rec: "11–1", cfp: 7, conf: "ACC", coach: "Jake Dickert", grp: "r1", style: "off",
+    path: "Round 1 host if Iowa is the 10 seed",
+    vibe: `A track meet with a quarterback who almost never turns it over.`,
+    known: `Dickert's second year, and the best scoring offense in the country. The defense is no sidekick: since early October it has allowed 9.3 points a game, the lowest in the nation. The only loss was 33–20 to Miami in September. Wake plays Miami for the ACC title on Saturday, Dec. 5.`,
+    o: "43.3", or: "1st", d: "15.5", dr: "8th",
+    qb: [`Gio Lopez`, `Junior transfer from North Carolina. More dangerous as a scrambler than on designed runs. 2,917 yards, 23 TD, 1 INT, plus 408 rushing yards and 11 rushing TD. He reunited with offensive coordinator Rob Ezell, who coached him at South Alabama.`],
+    off: `Balanced power-spread. Lopez throws for about 265 yards a game and the run game keeps defenses honest.`,
+    def: `4-2-5 base. Eighth nationally in points allowed over the season, and far better than that since October.`,
+    up: [`Top scoring offense in the country`, `23 touchdowns to 1 interception`, `Defense peaking at the right time`],
+    down: [`Slow starts: 3.6 yards a play in the first half against Miami`, `Lost 33–20 to Miami, the team it faces for the ACC title`, `Needed double overtime to beat Purdue`],
+    rep: `The Wake name does not say “best offense in America.” The numbers do.`,
+    iowa: { fit: "track", text: `Sports Illustrated's Iowa writers put Wake on the avoid list: Lopez's passing numbers are elite and they see cracks in Iowa's defense against high-level passing. It is also the nation's best scoring defense (Iowa, 11.8) against its best scoring offense (Wake, 43.3).` } },
+
+  { k: "tenn", name: "Tennessee", mono: "TN", tc: "#F77F00", ti: "#FFFFFF", rec: "10–2", cfp: 5, conf: "SEC", coach: "Josh Heupel", grp: "r1", style: "def",
+    path: "Round 1 host if Iowa is the 11 seed",
+    vibe: `Defense first, offense second. The Vols look more like Iowa than like Heupel's old teams.`,
+    known: `Jim Knowles' first Tennessee defense has a program-record 51 sacks, the most in the country, from 16 different players. It runs a 4-2-5 that shifts to 3-3-5 and sends waves of rushers. Three opponents failed to score an offensive touchdown. Heupel won USA Today's SEC Coach of the Year.`,
+    o: "30.6", or: "41st", d: "14.0", dr: "6th",
+    qb: [`George MacIntyre`, `Redshirt freshman, 165 yards and 2 TD in the 26–12 win at Vanderbilt. Five-star freshman Faizon Brandon started early, was benched against Auburn on Oct. 3, and left the Vanderbilt game with an apparent knee injury. One outlet reports he is out for the year. I could not confirm that.`],
+    off: `Heupel's vertical, pace-and-space system, with far less production than his teams usually have. Heupel's earlier teams were top 10 in scoring in six of eight seasons.`,
+    def: `Sixth in points allowed and seventh in total defense. The top sack man, Tyree Weathersby, is out for the season, and the unit still averages 4.2 sacks a game.`,
+    up: [`51 sacks, a program record`, `Top-7 scoring and total defense`, `Home field at Neyland Stadium`],
+    down: [`Quarterback health and experience`, `Offense ranks 41st in scoring`, `Lost its leading sack man`],
+    rep: `<b>Your read holds.</b> Defense 6th, offense 41st.`,
+    iowa: { fit: "mud", text: `Sports Illustrated's Iowa writers like this draw: both teams want a low-possession, field-position game. The catch is Neyland Stadium. At least one columnist expects Tennessee to win comfortably.` } },
+
+  { k: "miami", name: "Miami", mono: "MIA", tc: "#005030", ti: "#F47321", rec: "11–1", cfp: 6, conf: "ACC", coach: "Mario Cristobal", grp: "r1", style: "off",
+    path: "Round 1 host if Wake Forest wins the ACC",
+    vibe: `Fast, loud and built around the pass.`,
+    known: `Miami scores 42.8 a game (3rd), led by Duke transfer Darian Mensah and receiver Malachi Toney, and hung 77 points on Florida A&M. The defense allows about 19 a game, good but not the strength. The only loss was 31–24 at Notre Dame. Miami beat Wake 33–20 in September and meets it again for the ACC title on Saturday, Dec. 5.`,
+    o: "42.8", or: "3rd", d: "19.1", dr: "≈21st",
+    qb: [`Darian Mensah`, `Duke transfer and ACC Offensive Player of the Year. Led the nation in completion rate. 3,317 yards, 29 TD, 4 INT.`],
+    off: `Passing offense with a true star at receiver. Toney led the ACC with more than 1,200 receiving yards.`,
+    def: `4-2-5 under coordinator Corey Hetherman. The top four cornerbacks returned, and edge rushers Damon Wilson II and Marquise Lightfoot (9.5 sacks) get home. Linebacker is thin.`,
+    up: [`Mensah's accuracy`, `Deep secondary`, `A real pass rush`],
+    down: [`Thin at linebacker`, `19 points allowed is good, not elite`, `Fell far behind at Notre Dame before losing 31–24`],
+    iowa: { fit: "track", text: `Sports Illustrated's Iowa writers say Iowa wants no part of Miami in round one. The reason is receivers: Toney is the kind of star that has given Iowa's defense trouble.` } },
+
+  /* ---------- likely top-four seeds ---------- */
+  { k: "georgia", name: "Georgia", mono: "UGA", tc: "#BA0C2F", ti: "#FFFFFF", rec: "11–1", cfp: 1, conf: "SEC", coach: "Kirby Smart", grp: "top", style: "bal",
+    path: "Likely quarterfinal foe if Iowa advances",
+    vibe: `The standard. Bigger, deeper and hard to find a hole in.`,
+    known: `Georgia scores 42.9 a game and allows 12.8, second nationally in both, per its own athletics site. It leads the SEC with 34 rushing touchdowns. The linebackers, Chris Cole and Raylen Wilson, are billed as the best one-two in the country. The only loss was 27–24 to Auburn, its first to Auburn since 2017. It plays Texas for the SEC title on Saturday, Dec. 5.`,
+    o: "42.9", or: "2nd", d: "12.8", dr: "2nd",
+    qb: [`Gunner Stockton`, `Efficient and rarely asked to win it. 2,623 yards, 26 TD, 4 INT, a 183.7 rating. One preview says Georgia has not had to put many games in his hands.`],
+    off: `Run first: 207.6 yards a game at 5.7 a carry. The wide receiver room is the lingering question.`,
+    def: `First nationally against the run (94.3 a game) and the pass (164.4), per Georgia. 33 sacks and 20 takeaways. Slow starts are a running joke among fans.`,
+    up: [`Top-two scoring offense and defense`, `No. 1 rush defense`, `Linebackers`],
+    down: [`Receiver depth`, `Slow starts`, `Lost to Auburn 27–24`],
+    iowa: { fit: "hard", text: `Georgia is the toughest draw on paper because it does what Iowa does, with more talent. Iowa's run game would face the top-ranked run defense.` } },
+
+  { k: "utah", name: "Utah", mono: "UTAH", tc: "#CC0000", ti: "#FFFFFF", rec: "13–0", cfp: 2, conf: "Big 12", coach: "Morgan Scalley", grp: "top", style: "off",
+    path: "Likely quarterfinal foe if Iowa advances",
+    vibe: `The Cardiac Utes. They fall behind and still find a way.`,
+    known: `Utah is the only unbeaten team left. Three wins were one-score games: 27–24 at Colorado, 40–39 at Arizona and 34–33 over Texas Tech after trailing 33–14 in the third quarter, the biggest comeback in Big 12 title-game history. First-year coach Morgan Scalley was the longtime defensive coordinator.`,
+    o: "39.1", or: "7th", d: "19.3", dr: "22nd",
+    qb: [`Devon Dampier`, `Dual-threat with Heisman chants. Through the regular season: 2,928 yards, 29 TD, 8 INT, plus 673 rushing yards and 11 rushing TD. Against Texas Tech: 401 yards and four touchdowns. Byrd Ficklin joins him in two-quarterback packages.`],
+    off: `Creative and fast. Braden Pegan caught 244 yards in the title game, a Big 12 championship record, and Wayshawn Parker scored the winner with seconds left.`,
+    def: `Ball hawks: 16 interceptions (5th nationally) and 72 passes defended (2nd). But it ranks 111th in pass yards allowed and gives up the seventh-most 40-yard pass plays.`,
+    up: [`Dampier's arm and legs`, `Takeaways`, `Has come back from deficits`],
+    down: [`Gives up explosive pass plays`, `Three wins by one score`, `Pass defense yardage`],
+    iowa: { fit: "track", text: `One projection has Utah next for an Iowa win in round one. A dual-threat quarterback is the hardest thing to prepare for, so Iowa's recipe is long drives that keep Dampier on the sideline.` } },
+
+  { k: "texas", name: "Texas", mono: "TEX", tc: "#BF5700", ti: "#FFFFFF", rec: "10–2", cfp: 3, conf: "SEC", coach: "Steve Sarkisian", grp: "top", style: "def",
+    path: "Possible quarterfinal foe",
+    vibe: `Iowa with a bigger recruiting budget. The defense wins, the offense tries to hold up its end.`,
+    known: `Texas allows 15.6 points a game (10th) and scores 30.2 (42nd) against the toughest schedule in the country. Both losses came in consecutive weeks, 27–24 to Oklahoma and 27–24 to Florida. Georgia has beaten Texas three straight times, holding it to 14.7 points a game. Texas plays Georgia for the SEC title on Saturday, Dec. 5.`,
+    o: "30.2", or: "42nd", d: "15.6", dr: "10th",
+    qb: [`Arch Manning`, `Big name, uneven year. 2,628 yards, 22 TD, 11 INT in 12 games. A midseason review flagged confidence and sacks taken, and he has played better lately. The offense leans on quick throws.`],
+    off: `Quick passing game. VSiN has it 44th in net adjusted EPA per play.`,
+    def: `Top five in adjusted defensive EPA per play. One preview calls it arguably the best defense in the country by several measures.`,
+    up: [`Elite defense`, `Toughest schedule in the nation`, `Quarterback talent when it clicks`],
+    down: [`Offense is 42nd in scoring`, `11 interceptions for Manning`, `Two straight one-score losses in October`],
+    rep: `Name brand says offense. The numbers say defense.`,
+    iowa: { fit: "mud", text: `Same DNA as Iowa: a defense-led team that wins low-scoring games. Expect a one-score game decided by turnovers and field position.` } },
+
+  { k: "nd", name: "Notre Dame", mono: "ND", tc: "#0C2340", ti: "#D4A82E", rec: "11–1", cfp: 4, conf: "Independent", coach: "Marcus Freeman", grp: "top", style: "bal",
+    path: "Possible quarterfinal foe",
+    vibe: `No weak spot. Sports Illustrated called them the team nobody wants to face.`,
+    known: `Notre Dame scores 39.2 (6th) and allows 13.2 (4th). The only loss was 28–24 at BYU on Oct. 17, and the Irish beat Miami 31–24 and Boston College 41–7. Coordinator Chris Ash's run defense is eighth nationally. The schedule ranks 38th for strength.`,
+    o: "39.2", or: "6th", d: "13.2", dr: "4th",
+    qb: [`CJ Carr`, `Efficient and protected. 2,966 yards, 27 TD, 4 INT. Marcus Freeman says he is almost a coordinator on the field, and the staff uses him as a runner on zone reads and play-action.`],
+    off: `Balanced: 186.3 rushing yards a game at 5.2 a carry, with three backs over 300 yards.`,
+    def: `The run defense is the calling card, 93.8 yards a game. It allowed about 257 total yards a game and led the nation in yards allowed early in the year.`,
+    up: [`Top-six offense, top-five defense`, `Protected, careful quarterback`, `Run defense`],
+    down: [`Lost at BYU`, `Schedule strength is only 38th`, `Quarterback health (the staff stresses protecting Carr)`],
+    iowa: { fit: "hard", text: `Everything Iowa does well, stopping the run and winning field position, Notre Dame also does. Likely a top-four seed with a bye, so a quarterfinal or later.` } },
+
+  /* ---------- the rest ---------- */
+  { k: "byu", name: "BYU", mono: "BYU", tc: "#002E5D", ti: "#FFFFFF", rec: "10–2", cfp: 8, conf: "Big 12", coach: "Kalani Sitake", grp: "rest", style: "bal",
+    path: "One projection has Iowa as the 9 seed at BYU",
+    vibe: `Lives in overtime. Not flashy, just hard to put away.`,
+    known: `Five of BYU's games went to overtime. It beat Notre Dame 28–24 at home on Oct. 17, the Irish's only loss, but lost to Utah and Arizona, and one review says it was outclassed early in both. Coach Kalani Sitake is in his 11th season.`,
+    o: "31.7", or: "35th", d: "18.7", dr: "19th",
+    qb: [`Bear Bachmeier`, `Sophomore. About 205 passing yards a game through 11 games (2,254 yards, 13 TD). Running back LJ Martin, the Big 12 Offensive Player of the Year, is the other key piece.`],
+    off: `Receivers were the preseason question. Martin and the run game are the focus.`,
+    def: `22nd in total defense, just over 300 yards a game. Has struggled against dual-threat quarterbacks such as Utah's Dampier.`,
+    up: [`Beat Notre Dame`, `Top-20 scoring defense`, `Plays and wins tight games`],
+    down: [`Trouble with mobile quarterbacks`, `Receiver depth`, `Slow starts in the Utah and Arizona losses`],
+    iowa: { fit: "mud", text: `Sports Illustrated's Iowa writers like this one: BYU and Tennessee both fit Iowa's low-possession, field-position style.` } },
+
+  { k: "tech", name: "Texas Tech", mono: "TTU", tc: "#111111", ti: "#E4202F", rec: "11–2", cfp: 9, conf: "Big 12", coach: "Joey McGuire", grp: "rest", style: "off",
+    path: "Probably an 8 or 9 seed, so a later-round foe",
+    vibe: `High-priced, high-scoring and high-wire.`,
+    known: `Texas Tech scores 38.2 a game (11th) with a run-and-gun offense under Mack Leftwich and allows 23.4 (60th). It lost the Big 12 title game 34–33 to Utah after leading by 19, and coach Joey McGuire criticized the officiating afterward. The numbers are from before that game.`,
+    o: "38.2", or: "11th", d: "23.4", dr: "60th",
+    qb: [`Thomas Castellanos`, `Dual-threat who can make you miss. His 37-yard scramble set up a red-zone trip against Utah. He joined in August after an injunction cleared him to play, and said before the title game he had seen “better teams” than Utah.`],
+    off: `Run-and-gun scheme that puts up points in bunches.`,
+    def: `Allows about 278 passing yards a game, and one snapshot has total defense near 120th (about 420 yards a game). It makes up for it with takeaways: six pick-sixes, a Big 12 record, and three sacks of Dampier by halftime.`,
+    up: [`Top-15 scoring offense`, `Takeaways and pass rush`, `A quarterback who extends plays`],
+    down: [`Yards allowed, especially through the air`, `Blew a 19-point lead`, `Closing games`],
+    rep: `<b>Your read mostly holds.</b> The numbers back you up on yardage. Turnovers are what keep this defense afloat.`,
+    iowa: { fit: "track", text: `If Iowa ever sees them, this is the defense with the most room for Iowa's offense. The risk is the other end: a running quarterback tests any front.` } },
+
+  { k: "indiana", name: "Indiana", mono: "IU", tc: "#990000", ti: "#FFFFFF", rec: "10–2", cfp: 11, conf: "Big Ten", coach: "Curt Cignetti", grp: "rest", style: "def",
+    path: "Big Ten title game Saturday night, as the favorite",
+    vibe: `The defending champions in a lower gear. Defense and stopping the run do the work now.`,
+    known: `Indiana allows 13.8 points a game (5th) and scores 32.0 (34th). It is top 10 in success rate allowed and stuff rate, and PFF ranks its run defense second in the country. It needed overtime to beat Michigan and Minnesota. Last year's offense, with Heisman winner Fernando Mendoza, is gone.`,
+    o: "32.0", or: "34th", d: "13.8", dr: "5th",
+    qb: [`Josh Hoover`, `TCU transfer and a high-volume passer (9,629 career yards, 71 TD over 36 games). He has had turnover problems and an injury, and Cignetti says he is close to 100 percent. Threw three TDs in a 41–14 win over Purdue.`],
+    off: `Not close to last year's: 32.0 points a game. Hoover's health and turnovers are the main question.`,
+    def: `Coordinator Bryant Haines' unit is ferocious against the run and fifth in scoring defense.`,
+    up: [`Elite run defense`, `Championship experience`, `Favored by about two touchdowns Saturday night`],
+    down: [`Hoover's turnovers and health`, `Two overtime escapes`, `Offense far below last year's`],
+    iowa: { fit: "mud", text: `Another defense-first team. Several Iowa outlets say an Indiana win is the safer result for Iowa getting in. Whether it moves Iowa from 10 to 11 depends on how the committee ranks the champion.` } },
+
+  { k: "ucla", name: "UCLA", mono: "UCLA", tc: "#2774AE", ti: "#FFD100", rec: "10–2", cfp: 14, conf: "Big Ten", coach: "Bob Chesney", grp: "rest", style: "def",
+    path: "In the field only if it beats Indiana Saturday night",
+    vibe: `Wounded, with a run game and a defense that takes the ball away.`,
+    known: `UCLA started 10–0 for the first time since 2014, then lost 18–16 in triple overtime at Michigan and 45–10 to USC. Starting quarterback Nico Iamaleava tore his ACL on Oct. 10, and Ty Dieffenbach, hampered by his own injury, has been the guy since. Coach Bob Chesney came from James Madison.`,
+    o: "29.2", or: "54th", d: "17.0", dr: "14th",
+    qb: [`Ty Dieffenbach`, `Hampered by an injury. 1,406 yards and 8 TD this season. Madden Iamaleava is the backup. Nico Iamaleava, the original starter, tore his ACL.`],
+    off: `Run game: 181.8 yards a game, led by Wayne Knight (875 yards, 13 TD in 11 games).`,
+    def: `Allows about 100 rushing yards a game and forces 2.7 turnovers a game.`,
+    up: [`Run game`, `Takeaways`, `Top-15 scoring defense`],
+    down: [`Quarterback health`, `Lost its last two games`, `Two-touchdown underdog Saturday night`],
+    iowa: { fit: "mud", text: `Not an Iowa opponent unless it wins the Big Ten. If it does, it takes the auto-bid and could push Iowa down a seed.` } },
+
+  { k: "boise", name: "Boise State", mono: "BSU", tc: "#0033A0", ti: "#F36F21", rec: "11–2", cfp: null, conf: "Pac-12", coach: "Spencer Danielson", grp: "rest", style: "off",
+    path: "Group of Five bid, likely the 12 seed",
+    vibe: `A shootout team from the Group of Five. Scores a lot and gives a lot back.`,
+    known: `Boise State won the Pac-12 title 28–17 over San Diego State, avenging a regular-season loss, for its fourth straight conference title. It scores 39.7 a game (top 10) and allows 26.8 (93rd). It is unranked by the committee but is its highest-ranked Group of Five team, so it likely takes the automatic bid.`,
+    o: "39.7", or: "top 10", d: "26.8", dr: "93rd",
+    qb: [`Maddux Madsen`, `Threw for 183 yards and an interception in the title game. Season totals differ between sources, so I left them out.`],
+    off: `Run game leads. Dylan Riley is the top rusher (over 1,200 yards by two sources), and Sire Gaines ran for 105 yards and three TD in the title game.`,
+    def: `Allows 376.8 yards a game (103rd).`,
+    up: [`Top-10 scoring offense`, `Strong run game`, `Four straight conference titles`],
+    down: [`Porous defense`, `Unranked by the committee`, `The bid depends on Sunday's committee call`],
+    iowa: { fit: "mud", text: `A 12 seed normally plays at the 5 seed, so not Iowa's problem in round one. On paper it is the least threatening team in the field.` } },
+];
+
+const ROAD = [
+  { id: "a", tab: "10 seed · at Wake Forest", head: "The most common projection", opp: "wake", seed: "No. 7 seed",
+    why: `If the committee keeps Iowa at No. 10 and Miami wins the ACC by a score, the seeds hold and the first round is Iowa at Wake Forest in Winston-Salem.`,
+    steps: [[`Round 1`, `<b>At Wake Forest.</b> The nation's best scoring defense against its best scoring offense.`], [`Quarterfinal`, `Against the No. 2 seed, likely Utah or Georgia, at a bowl site on Dec. 30 or Jan. 1.`], [`Semifinal`, `Jan. 14 or 15 at the Orange or Sugar Bowl.`]],
+    take: `<b>Analyst view.</b> Sports Illustrated's Iowa writers put Wake on the avoid list because of Lopez's 23 touchdowns to 1 interception, and one says Iowa does not want a track meet.` },
+  { id: "b", tab: "10 seed · at Miami", head: "If Wake Forest wins the ACC", opp: "miami", seed: "No. 7 seed",
+    why: `A Wake win would likely swap the two teams, which sends Iowa to Miami instead.`,
+    steps: [[`Round 1`, `<b>At Miami.</b> Mensah and Toney against Iowa's secondary.`], [`Quarterfinal`, `Against the No. 2 seed at a bowl site.`], [`Semifinal`, `Jan. 14 or 15.`]],
+    take: `<b>Analyst view.</b> Sports Illustrated's Iowa writers say Iowa wants no part of Miami in round one because of star receivers and the passing attack.` },
+  { id: "c", tab: "11 seed · at Tennessee", head: "If the Big Ten champion jumps Iowa", opp: "tenn", seed: "No. 6 seed",
+    why: `An Indiana or UCLA win could lift the Big Ten champion above Iowa and drop the Hawkeyes to 11. One Iowa outlet says this feels increasingly likely.`,
+    steps: [[`Round 1`, `<b>At Tennessee</b> (Neyland Stadium). The pass rush against Iowa's line.`], [`Quarterfinal`, `Against the No. 3 seed, Notre Dame in one projection.`], [`Semifinal`, `Jan. 14 or 15.`]],
+    take: `<b>Analyst view.</b> Sports Illustrated's Iowa writers favor this draw for style: both teams want a low-possession, field-position game. The catch is the road environment, and one columnist predicts Tennessee would humble Iowa.` },
+];
+
+const CAL = [
+  ["Sat Dec 5", "Title games", `ACC, Miami vs Wake Forest, 11 a.m. CT. SEC, Georgia vs Texas, 3 p.m. CT. Big Ten, Indiana vs UCLA, 7 p.m. CT.`],
+  ["Sun Dec 6", "Selection Show", `ESPN, about 11 a.m. CT. The bracket and first-round times become official.`],
+  ["Fri Dec 18", "First round", `On campus. Friday game at 7 p.m. CT.`],
+  ["Sat Dec 19", "First round", `On campus. Games at 11 a.m., 2:30 p.m. and 6:30 p.m. CT.`],
+  ["Dec 30 · Jan 1", "Quarterfinals", `Fiesta Bowl on Wed Dec 30. Cotton, Peach and Rose Bowls on Fri Jan 1.`],
+  ["Jan 14 · 15", "Semifinals", `Orange Bowl Thursday, Sugar Bowl Friday.`],
+  ["Mon Jan 25", "National Championship", `Allegiant Stadium, Las Vegas.`],
+];
+
+const MINIS = [
+  { n: "USC", t: `9–3 · No. 12 · first team out`, x: `Lincoln Riley is campaigning: a 45–10 win over UCLA, wins over Ohio State and Washington, and the 20th-ranked schedule. The knock is three losses, all to ranked teams, including 24–7 at Wisconsin. Boise State holding the Group of Five bid is what pushes USC out.` },
+  { n: "Alabama", t: `9–3 · No. 13`, x: `Fell from No. 6 after losing the Iron Bowl 30–23 to Auburn. It is out of the field in nearly every projection, but some analysts compare its case with Iowa's and BYU's for the last spot.` },
+];
+
+/* Saturday-morning rooting guide (editorial reading of Iowa-outlet analysis) */
+const ROOT = [
+  ["ACC", `Miami by one score keeps Iowa at No. 10 and sends it to Wake Forest. A Wake Forest win likely swaps the two teams and sends Iowa to Miami.`],
+  ["Big Ten", `Several Iowa outlets want Indiana. A UCLA win takes the auto-bid and could push Iowa down a seed. Either champion could slide Iowa from 10 to 11.`],
+  ["SEC", `No direct effect on Iowa. Georgia and Texas both sit well above it. My reading, not a source's.`],
+];
+
+const GROUPS = [
+  { id: "r1",   t: "Possible first-round hosts", s: "The teams Iowa is most likely to visit on Dec. 18 or 19" },
+  { id: "top",  t: "Likely top-four seeds",      s: "They get byes, so Iowa would meet them in the quarterfinals or later" },
+  { id: "rest", t: "The rest of the field",      s: "The other side of the bracket, or only in if a title game goes their way" },
+];
+
+(function () {
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const byKey = Object.fromEntries(TEAMS.map(t => [t.k, t]));
+  const reduce = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* theme */
+  const root = document.documentElement, savedTheme = store.get("hpr_theme");
+  if (savedTheme === "dark" || savedTheme === "light") root.setAttribute("data-theme", savedTheme);
+  $("#themeBtn").addEventListener("click", () => {
+    const cur = root.getAttribute("data-theme");
+    const sys = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const next = (cur ? cur === "dark" : sys) ? "light" : "dark";
+    root.setAttribute("data-theme", next); store.set("hpr_theme", next);
+  });
+
+  /* jump to a card (resets the filter first so the card exists) */
+  let filter = "all";
+  function jump(k) {
+    if (k !== "iowa" && filter !== "all") { filter = "all"; renderFilters(); renderTeams(); }
+    const el = document.getElementById(k === "iowa" ? "hawkeyes" : "team-" + k);
+    if (el) el.scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: "start" });
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-jump]");
+    if (a) { e.preventDefault(); jump(a.getAttribute("data-jump")); }
+  });
+
+  /* hunches checked */
+  $("#checkGrid").innerHTML = CHECKS.map(c => `<article class="check">
+      <div class="tag">${esc(c.who)}</div>
+      <div class="claim">${esc(c.claim)}</div>
+      <span class="verdict ${c.v}">${esc(c.vl)}</span>
+      <p>${c.text}</p>
+      <p><a class="lnk" href="#team-${c.k}" data-jump="${c.k}">See the scouting card</a></p></article>`).join("");
+
+  /* style map, drawn to scale */
+  (function chart() {
+    const x0 = 58, x1 = 634, y0 = 24, y1 = 374, xmin = 27, xmax = 45, ymin = 10, ymax = 28;
+    const X = v => x0 + (v - xmin) / (xmax - xmin) * (x1 - x0);
+    const Y = v => y0 + (v - ymin) / (ymax - ymin) * (y1 - y0);
+    let s = "";
+    [30, 35, 40, 45].forEach(v => { s += `<line class="grid" x1="${X(v)}" y1="${y0}" x2="${X(v)}" y2="${y1}"/><text x="${X(v)}" y="${y1 + 17}" text-anchor="middle">${v}</text>`; });
+    [10, 15, 20, 25].forEach(v => { s += `<line class="grid" x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}"/><text x="${x0 - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`; });
+    s += `<rect class="axis" x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="none"/>`;
+    s += `<line class="split" x1="${X(35)}" y1="${y0}" x2="${X(35)}" y2="${y1}"/><line class="split" x1="${x0}" y1="${Y(18)}" x2="${x1}" y2="${Y(18)}"/>`;
+    s += `<text class="quad" x="${x0 + 10}" y="${y0 + 20}">Defense carries it</text>`;
+    s += `<text class="quad" x="${x1 - 10}" y="${y0 + 20}" text-anchor="end">Complete teams</text>`;
+    s += `<text class="quad" x="${x1 - 10}" y="${y1 - 12}" text-anchor="end">Shootout teams</text>`;
+    s += `<text class="quad" x="${x0 + 10}" y="${y1 - 12}">Middle of the pack</text>`;
+    s += `<text x="${(x0 + x1) / 2}" y="${y1 + 40}" text-anchor="middle">Points scored per game →</text>`;
+    s += `<text transform="translate(15 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">Points allowed per game (fewer is higher)</text>`;
+    const LAB = { iowa: [13, 4, "start"], tenn: [-11, 4, "end"], texas: [11, 4, "start"], indiana: [11, 4, "start"], ucla: [-11, 4, "end"], byu: [11, 4, "start"],
+      nd: [-11, 4, "end"], georgia: [-11, 4, "end"], wake: [-11, 4, "end"], miami: [11, 4, "start"], utah: [11, 4, "start"], tech: [11, 4, "start"], boise: [-11, 4, "end"] };
+    const pts = [{ k: "iowa", n: "Iowa", o: 28.6, d: 11.8, iowa: true }].concat(TEAMS.map(t => ({ k: t.k, n: t.name, o: parseFloat(t.o), d: parseFloat(t.d), style: t.style })));
+    pts.forEach(p => {
+      const cx = X(p.o), cy = Y(p.d), l = LAB[p.k] || [11, 4, "start"];
+      const fill = p.iowa ? "var(--gold)" : STYLES[p.style].color;
+      const stroke = p.iowa ? `stroke="var(--pt-stroke)" stroke-width="2.5"` : `stroke="var(--surface)" stroke-width="2"`;
+      s += `<a href="#team-${p.k}" data-jump="${p.k}"><title>${esc(p.n)}: scores ${p.o}, allows ${p.d}</title>` +
+           `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${p.iowa ? 9 : 6.5}" fill="${fill}" ${stroke}/>` +
+           `<text class="lab${p.iowa ? " iowa" : ""}" x="${(cx + l[0]).toFixed(1)}" y="${(cy + l[1]).toFixed(1)}" text-anchor="${l[2]}">${esc(p.n)}</text></a>`;
+    });
+    $("#chart").innerHTML = s;
+    $("#legend").innerHTML = `<span><i style="background:var(--gold);box-shadow:0 0 0 2px var(--pt-stroke)"></i>Iowa</span>` +
+      Object.keys(STYLES).map(k => `<span><i style="background:${STYLES[k].color}"></i>${STYLES[k].label}</span>`).join("");
+  })();
+
+  /* Iowa's road */
+  let roadId = "a";
+  function renderRoadTabs() {
+    $("#roadTabs").innerHTML = ROAD.map(r => `<button class="tab" type="button" data-road="${r.id}" aria-pressed="${r.id === roadId}">${esc(r.tab)}</button>`).join("");
+  }
+  function renderRoad() {
+    const r = ROAD.find(x => x.id === roadId), t = byKey[r.opp];
+    $("#roadPanel").innerHTML = `<h3>${esc(r.head)}</h3>
+      <div class="opp"><div class="monogram" style="--tc:${t.tc};--ti:${t.ti}">${esc(t.mono)}</div>
+        <div><div style="font-family:var(--font-display);font-size:20px;font-weight:600;text-transform:uppercase;line-height:1.1">${esc(t.name)}</div>
+        <div style="font-size:12px;color:var(--muted)">${esc(r.seed)} · ${esc(t.rec)} · <a class="lnk" href="#team-${t.k}" data-jump="${t.k}">scouting card</a></div></div></div>
+      <p class="why">${esc(r.why)}</p>
+      <ul class="steps">${r.steps.map(s => `<li><span class="w">${esc(s[0])}</span><span>${s[1]}</span></li>`).join("")}</ul>
+      <div class="take">${r.take}</div>
+      <h3 style="margin-top:16px;font-size:14px;letter-spacing:.07em">Saturday's rooting guide</h3>
+      <ul class="steps">${ROOT.map(s => `<li><span class="w">${esc(s[0])}</span><span>${esc(s[1])}</span></li>`).join("")}</ul>`;
+  }
+  $("#roadTabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-road]"); if (!b) return;
+    roadId = b.dataset.road; renderRoadTabs(); renderRoad();
+  });
+  renderRoadTabs(); renderRoad();
+  $("#cal").innerHTML = CAL.map(c => `<li><div class="d">${esc(c[0])}</div><div class="e"><b>${esc(c[1])}.</b> <span>${esc(c[2])}</span></div></li>`).join("");
+
+  /* Iowa profile */
+  $("#iowaCard").innerHTML = `<div class="iowa-grid"><div>
+      <div class="t-head" style="margin-bottom:10px"><div class="monogram" style="--tc:#0D0D0F;--ti:#FFCD00;box-shadow:inset 0 0 0 1px rgba(255,205,0,.55)">IOWA</div>
+        <div><h3 class="t-name">${esc(IOWA.name)}</h3>
+        <div class="t-meta"><span class="chip rank">CFP No. 10</span><span class="chip">AP No. 11</span><span class="chip">${esc(IOWA.rec)}</span><span>${esc(IOWA.coach)}</span></div></div></div>
+      <p class="vibe">${esc(IOWA.vibe)}</p>
+      <p class="known" style="margin-top:8px">${esc(IOWA.lead)}</p>
+      <dl class="facts" style="margin-top:12px">${IOWA.facts.map(f => `<div class="fact"><dt>${esc(f[0])}</dt><dd>${f[1]}</dd></div>`).join("")}</dl>
+    </div><div>
+      <h4>What has to go right</h4>
+      <ul>${IOWA.needs.map(n => `<li>${n}</li>`).join("")}</ul>
+      <h4>Reading the draw</h4>
+      <ul><li>Iowa is almost certainly a road team in round one. The 10 seed visits the 7, and the 11 visits the 6.</li>
+      <li>A win sends Iowa to a bowl-site quarterfinal against a top-four seed.</li>
+      <li>The matchup that suits Iowa best is a low-possession game. The ones that worry its defense are star receivers and a quarterback who runs.</li></ul>
+    </div></div>`;
+
+  /* team cards */
+  function teamCard(t) {
+    const st = STYLES[t.style];
+    const rank = t.cfp ? `<span class="chip rank">CFP No. ${t.cfp}</span>` : `<span class="chip">Unranked by committee</span>`;
+    return `<article class="team" id="team-${t.k}" style="--tc:${t.tc}"><div class="team-top"></div><div class="team-in">
+      <div class="t-head"><div class="monogram" style="--tc:${t.tc};--ti:${t.ti}">${esc(t.mono)}</div>
+        <div style="min-width:0"><h3 class="t-name">${esc(t.name)}</h3>
+        <div class="t-meta">${rank}<span class="chip">${esc(t.rec)}</span><span class="chip"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:${st.color}"></i>${st.label}</span></div>
+        <div class="t-meta" style="margin-top:4px">${esc(t.conf)} · ${esc(t.coach)}</div></div></div>
+      <div><span class="chip path">${esc(t.path)}</span></div>
+      <p class="vibe">${esc(t.vibe)}</p>
+      <p class="known">${esc(t.known)}</p>
+      <div class="statline">
+        <div class="stat"><div class="l">Scores</div><div class="n">${esc(t.o)}</div><div class="r">${esc(t.or)} · per game</div></div>
+        <div class="stat"><div class="l">Allows</div><div class="n">${esc(t.d)}</div><div class="r">${esc(t.dr)} · per game</div></div></div>
+      <dl class="facts">
+        <div class="fact"><dt>QB</dt><dd><b>${esc(t.qb[0])}.</b> ${esc(t.qb[1])}</dd></div>
+        <div class="fact"><dt>Offense</dt><dd>${esc(t.off)}</dd></div>
+        <div class="fact"><dt>Defense</dt><dd>${esc(t.def)}</dd></div></dl>
+      <div class="two">
+        <div class="up"><h5>Strengths</h5><ul>${t.up.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="down"><h5>Soft spots</h5><ul>${t.down.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
+      ${t.rep ? `<div class="rep">${t.rep}</div>` : ""}
+      <div class="iowa-read"><div class="top"><span class="lbl">Iowa read</span><span class="fit ${t.iowa.fit}">${FIT[t.iowa.fit]}</span></div><div>${esc(t.iowa.text)}</div></div>
+    </div></article>`;
+  }
+  function renderFilters() {
+    const counts = { all: TEAMS.length };
+    Object.keys(STYLES).forEach(k => { counts[k] = TEAMS.filter(t => t.style === k).length; });
+    const opts = [["all", "All teams"]].concat(Object.keys(STYLES).map(k => [k, STYLES[k].label]));
+    $("#filters").innerHTML = opts.map(o => `<button class="chipbtn" type="button" data-filter="${o[0]}" aria-pressed="${filter === o[0]}">${o[1]}<span class="n">${counts[o[0]]}</span></button>`).join("");
+  }
+  function renderTeams() {
+    const list = TEAMS.filter(t => filter === "all" || t.style === filter);
+    $("#groups").innerHTML = GROUPS.map(g => {
+      const ts = list.filter(t => t.grp === g.id);
+      return ts.length ? `<div class="group"><div class="group-h"><h3>${g.t}</h3><span>${g.s}</span></div><div class="cards">${ts.map(teamCard).join("")}</div></div>` : "";
+    }).join("") || `<div class="empty">No teams match that filter.</div>`;
+  }
+  $("#filters").addEventListener("click", e => {
+    const b = e.target.closest("[data-filter]"); if (!b) return;
+    filter = b.dataset.filter; renderFilters(); renderTeams();
+  });
+  renderFilters(); renderTeams();
+
+  /* just outside */
+  $("#minis").innerHTML = MINIS.map(m => `<div class="mini"><h3 style="font-size:19px;text-transform:uppercase">${esc(m.n)}</h3>
+      <div style="font-size:12px;color:var(--muted);margin:2px 0 6px">${esc(m.t)}</div><p>${esc(m.x)}</p></div>`).join("");
+})();
+</script>
