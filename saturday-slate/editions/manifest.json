@@ -117,6 +117,18 @@
         {"game": "UCLA vs Indiana (Big Ten title)", "pick": "Indiana 27-20", "confidence": 57},
         {"game": "Panthers @ Vikings", "pick": "Vikings 27-17", "confidence": 62}
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "week": "Week 15",
+      "weekend": "Dec 10-14, 2026",
+      "file": "2026-12-10-week15.html",
+      "note": "Bracket week. The 12-team CFP field is set: Iowa (10-2) is the No. 11 seed — the last at-large team in — and visits No. 6 Tennessee on Sat Dec 19 (11 a.m. CT, ABC/ESPN; Vols about -4, total about 37); the winner draws No. 3 Notre Dame in the Cotton Bowl. Iowa is idle this weekend. Iowa State (6-6) plays LSU in the Liberty Bowl (Sat Jan 2, ABC). Vikings (9-3, beat Carolina 30-17) visit the Patriots on TNF as ~5-point favorites. College slate: Army-Navy and Heisman night; Iowa HS offseason. Front page now carries the CFP bracket card (iowaWatch retired while Iowa's seed is set).",
+      "picks": [
+        {"game": "Vikings @ Patriots (TNF)", "pick": "Vikings 24-17", "confidence": 65},
+        {"game": "Navy @ Army", "pick": "Navy 24-20", "confidence": 52},
+        {"game": "Bills @ Packers (SNF)", "pick": "Bills 27-24", "confidence": 53}
+      ]
     }
   ]
 }

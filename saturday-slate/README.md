@@ -30,6 +30,13 @@ Each featured **team** may carry `playoff {standing, trend:"up"|"down"|"flat", t
 
 Each **game** may add `matters, watch, matchup, keys{away,home}, upset, pick{winner,score,conf,confLabel,rationale}` for a deep preview (keep routine games compact).
 
+**Playoff-phase fields (optional):**
+
+- `bracket {title, sub, intro, first{h,sub,games[]}, quarters{h,sub,games[]}, path{h,steps[]}, note}` — the 12-team CFP bracket card, rendered on the front page under the Briefing. `first.games[]` = `{date,time,tv,away{seed,name},home{seed,name},line,ou,site,me?}`; `quarters.games[]` = `{date,bowl,top{seed,name},vs,site,me?}`; `path.steps[]` = `{when,what,sub?,cur?}` (Iowa's road). `me:true` gold-highlights Iowa's rows. Set `bracket: null` to hide it.
+- `iowaWatch: null` once Iowa's seed is locked — the scoreboard watch is replaced by the bracket card.
+- `gameOfWeek.tag` / `gameOfWeek.when` — override the hero's "Game of the Week" label and the date line when the featured game isn't this weekend (e.g. next week's Iowa playoff game).
+- `college.pollPlaying[]` / `college.pollKey` — which poll chips get the "playing" dot and what the key says (default: ranked teams playing this weekend).
+
 ## How the numbers work (methodology)
 
 - **Playoff / postseason odds** are **published third-party estimates** — ESPN FPI, betting-market implied probabilities, and public simulation models — each cited with a **source** and an **as-of date**, and shown as a **range** when models disagree. They are *not* a proprietary model. The CFP committee adds selection uncertainty no win-loss model fully captures.
@@ -46,6 +53,8 @@ Each **game** may add `matters, watch, matchup, keys{away,home}, upset, pick{win
 4. Publish `fragment.html` to the Claude artifact (same URL) and commit + push.
 
 Runs automatically every Thursday morning. **College coverage includes Friday-night games** (`day:"FRI"`, tagged by conference).
+
+**Playoff phase (Dec 2026 – Jan 2027):** keep `bracket` current as results arrive (advance winners into the next round, update lines, keep `me:true` on Iowa's rows while Iowa is alive, and drop the card once Iowa is out). `games[]` has no date field and the timeline groups by day-of-week, so list only *this weekend's* games there — future playoff games live in `bracket`. Use `gameOfWeek.when` to feature Iowa's next game.
 
 ## Limits (honest)
 
