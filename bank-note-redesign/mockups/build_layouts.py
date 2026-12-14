@@ -654,7 +654,7 @@ TS_THREEQ = (f'<div class="st top">{k("3 questions with…", "🎤")}<div class=
 TS_DEADLINE = (f'<div class="st top">{k("Deadline spotlight", "⏰")}<div class="dlbig"><div class="cd"><b>8</b>'
                f'<span>days left</span></div><div><h3>Mid-Winter Conference early rate ends Dec. 19</h3><p class="fine">'
                f'Jan. 10-12, 2027 · Indian Wells, Calif. · <span class="samp">Sample deadline</span></p></div></div>'
-               f'<p><b class="lab">Why go:</b> IBA’s management conference for bank leaders, planned around the '
+               f'<p><b class="lab">Why go:</b> Three days with bank leaders from across Iowa, '
                f'with sessions built for management teams.</p>{btn("Register at the early rate")}</div>')
 
 TS_QUIET = (f'<div class="st top"><p class="teeup">🌤️ <b>Quick one this week.</b> No single big story, so we’re '
