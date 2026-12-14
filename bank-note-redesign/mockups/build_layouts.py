@@ -289,9 +289,8 @@ def dates_compact(title=True):
     web = "".join(f'<tr><td class="d">{d} {dt}</td><td><a href="#">{t}</a></td></tr>' for d, dt, t in WEBINARS)
     ev = "".join(f'<tr><td class="d">{dt}</td><td><a href="#">{t}</a> <span class="fine">{p}</span></td></tr>'
                  for dt, t, p, f in EVENTS)
-    dl = "".join(f'<li>{e} <b>{h}</b> {lnk(c)}</li>' for e, h, s, c in DEADLINES)
     return ((sec("🗓️", "Dates and deadlines") if title else "") +
-            f'<div class="pad"><ul class="dlist">{dl}</ul><p class="shelf">💻 Webinars</p>'
+            f'<div class="pad">{deadlines()}<p class="shelf">💻 Webinars</p>'
             f'<table class="tbl">{web}</table><p class="shelf">🏫 Events</p><table class="tbl">{ev}</table>'
             f'{resources()}</div>')
 
@@ -481,7 +480,7 @@ def build():
                 "two-column grid, three featured events, then quick links.", dates_cards()),
                ("Flavor 2: Calendar", "Webinars grouped by day with date chips, inside the Credit Hours panel. "
                 "Easiest to scan for “what’s on Tuesday.”", dates_calendar()),
-               ("Flavor 3: Compact list", "The fewest pixels. Plain linked rows, every webinar and all five events. "
+               ("Flavor 3: Compact list", "Flavor 1’s deadline cards on top, then plain linked rows for every webinar and all five events. "
                 "Pairs with the shorter layouts (C and D).", dates_compact())]
     fl = "".join(f'<div class="fl"><h3>{a}</h3><p>{b}</p><div class="frame"><div class="em">{c}</div></div></div>'
                  for a, b, c in flavors)
