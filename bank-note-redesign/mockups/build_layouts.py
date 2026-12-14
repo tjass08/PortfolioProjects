@@ -136,11 +136,15 @@ def sec(emoji, title, sub=""):
     return f'<div class="sec"><h2><span class="em-o">{emoji}</span> {title}</h2>{s}</div>'
 
 
+AUDIO = ('<a class="audio" href="#"><span class="play">▶</span><span class="atxt"><b>Short on time? Listen instead.</b>'
+         '<span>A 4-minute audio recap of this week’s edition.</span></span><span class="dur">4:12</span></a>')
+
+
 def mast(read="3-minute read", hello=True):
     h = ('<p class="hello">👋 Good morning. The 2027 session is a month out, and we know who’s holding the gavels. '
          'Here’s what matters this week.</p>') if hello else ""
     return (f'<div class="mast"><div class="word">Bank Note<span>.</span></div>'
-            f'<div class="meta">{DATE} · ⏱️ {read} · Iowa Bankers Association</div>{h}</div>')
+            f'<div class="meta">{DATE} · ⏱️ {read} · Iowa Bankers Association</div>{h}{AUDIO}</div>')
 
 
 def ad(src, sponsor):
@@ -505,7 +509,7 @@ def briefs_cards():
 
 def mast_bare(teeup):
     return (f'<div class="mast"><div class="word">Bank Note<span>.</span></div>'
-            f'<div class="meta">{DATE} · Iowa Bankers Association</div>{teeup}</div>')
+            f'<div class="meta">{DATE} · Iowa Bankers Association</div>{teeup}{AUDIO}</div>')
 
 
 TEE_LINE = '<p class="teeup">⏱️ <b>4-minute read.</b> 1 big story, 5 briefs and 7 webinars to register for.</p>'
@@ -823,6 +827,11 @@ main{background:var(--desk);padding-block:28px 60px;min-height:70vh}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{background:#fff;border:1.5px solid #0054a6;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;text-decoration:none}
 @container email (max-width:480px){.bc{margin-left:12px;margin-right:12px}.num{grid-template-columns:30px minmax(0,1fr)}.num .n{font-size:24px}}
+.audio{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:#eef5fc;border:1px solid #d3e3f4;border-radius:12px;padding:12px 16px;margin:10px 0 6px;text-decoration:none}
+.play{width:44px;height:44px;border-radius:50%;background:#0b2d5b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;padding-left:3px}
+.atxt b{display:block;color:#0b2d5b;font-size:16px;line-height:1.3}
+.atxt span{display:block;color:#5b6577;font-size:14px;line-height:1.35}
+.dur{font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;color:#0b2d5b;border:1.5px solid #9cc0e6;border-radius:999px;padding:7px 11px;background:#fff}
 .phone .frame{max-width:390px}
 .viewbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;font-size:14px;color:var(--soft)}
 .viewbar button{flex:none;font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
@@ -835,7 +844,7 @@ main{background:var(--desk);padding-block:28px 60px;min-height:70vh}
  <nav class="tabs" id="tabs">{{TABS}}</nav>
 </header>
 <main class="gut" id="main">
- <div class="viewbar"><span>Preview at</span><button id="vDesk" aria-pressed="true">Desktop</button><button id="vPhone" aria-pressed="false">Phone</button><span>· Ads and the 1 big thing photo are from the real issue. Two deadlines are sample.</span></div>
+ <div class="viewbar"><span>Preview at</span><button id="vDesk" aria-pressed="true">Desktop</button><button id="vPhone" aria-pressed="false">Phone</button><span>· Ads and the 1 big thing photo are from the real issue. Two deadlines and the audio length are sample.</span></div>
  {{PANES}}
 </main>
 <script>
