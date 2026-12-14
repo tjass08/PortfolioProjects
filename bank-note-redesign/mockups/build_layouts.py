@@ -591,6 +591,109 @@ def strip(v):
     return total, segs
 
 
+# ---------------------------------------------------------------- top-slot formats (slow-week fallbacks)
+def k(label, emoji="🏛️"):
+    return f'<p class="kick">{emoji} 1 big thing · {label}</p>'
+
+
+def nextup():
+    return ('<div class="nextup"><p class="sec-mini">⚡ Banking briefs</p>'
+            '<p class="ghost">🌾 Farm bill deal would double guaranteed loan limits…</p></div>')
+
+
+TS_STANDARD = (f'<div class="st top">{k("Standard", "🌾")}<h3 class="big">Farm bill deal would double guaranteed '
+               f'loan limits</h3><p><b class="lab">The update:</b> House and Senate ag leaders unveiled a bipartisan '
+               f'five-year farm bill, the first full one since 2018.</p><p><b class="lab">Why Iowa bankers should '
+               f'care:</b> Guaranteed farm ownership loans would rise from $1.75 million to $3.5 million, and operating '
+               f'loans to $3 million. That’s more room to serve larger operations.</p><p><b class="lab">Zoom in:</b> '
+               f'It also allows year-round E15. Congress wants it passed by year-end.</p>'
+               f'{btn("See what’s in the deal")} &nbsp; {lnk("Urge Congress to pass it")}</div>')
+
+TS_SHORT = (f'<div class="st top">{k("Short", "⏰")}<h3 class="big">Seven webinars, one week</h3>'
+            f'<p>Next week’s slate covers HMDA, CECL validation, SAR narratives and year-end deposits. Every one is '
+            f'listed in Dates and deadlines below.</p>{lnk("Jump to the full webinar list")}</div>')
+
+TS_NUMBER = (f'<div class="st top">{k("The big number", "📊")}<div class="bn"><div class="bignum">4.4%</div>'
+             f'<p class="bnlab">of $2.68 billion in Iowa public investment trust funds sits with Iowa-based '
+             f'financial institutions.</p></div><p><b class="lab">Why it matters:</b> Public deposits held locally '
+             f'fund local loans. That share fell in fiscal 2026 even as the trusts grew, according to a Common Sense '
+             f'Institute report.</p><p><b class="lab">What’s next:</b> Expect public deposits to come up in the 2027 '
+             f'session.</p>{btn("Read Gregg’s case for local deposits")}</div>')
+
+nums = [("56-44", "Republican House majority"), ("32-18", "Republican Senate majority"),
+        ("Jan. 11", "Session opens"), ("2", "Committees with new chairs that handle bank bills")]
+TS_BYNUM = (f'<div class="st top">{k("By the numbers", "🔢")}<h3 class="big">The 2027 session, by the numbers</h3>'
+            f'<div class="ngrid">' + "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in nums) +
+            f'</div><p><b class="lab">Why it matters:</b> Republicans control both chambers, but Gov.-elect Rob Sand’s '
+            f'veto ends the trifecta. Committee chairs will decide which bank bills move.</p>'
+            f'{btn("See every chair and leader")}</div>')
+
+TS_QUOTE = (f'<div class="st top">{k("Quote of the week", "💬")}<blockquote class="qw">“Committee chairs decide '
+            f'which bills get a hearing. That’s why we’re meeting them now, before the session starts.”</blockquote>'
+            f'<p class="who">Speaker name, title · <span class="samp">Sample quote</span></p>'
+            f'<p><b class="lab">The context:</b> New chairs lead the Commerce and State Government committees in '
+            f'2027, the first stops for banking and public funds bills.</p>{lnk("See every chair and leader")}</div>')
+
+TS_EXPLAIN = (f'<div class="st top">{k("What it means for your bank", "❓")}<h3 class="big">CAMELS changes, in 3 '
+              f'questions</h3><div class="qa"><p class="q">What changed?</p><p>Federal regulators finalized updates '
+              f'that tie ratings more closely to a bank’s financial condition and risk profile.</p>'
+              f'<p class="q">What didn’t?</p><p>The rating system keeps its existing structure.</p>'
+              f'<p class="q">What should I watch?</p><p>Less weight on policies, procedures and documentation, more on '
+              f'risks that could hurt safety and soundness. The OCC plans its own proposal soon.</p></div>'
+              f'{btn("See the final CAMELS changes")}</div>')
+
+TS_THREEQ = (f'<div class="st top">{k("3 questions with…", "🎤")}<div class="side"><div class="avatar">Photo</div>'
+             f'<div><h3>3 questions with IBA government relations</h3><p class="fine">Staff name, title · '
+             f'<span class="samp">Sample Q&amp;A</span></p></div></div><div class="qa">'
+             f'<p class="q">1. What’s the first thing you do when a session opens?</p><p>Introduce ourselves to new '
+             f'committee members and the staff who write the bills.</p>'
+             f'<p class="q">2. What’s one issue bankers should watch?</p><p>Where public deposits are held, and how '
+             f'much stays in Iowa.</p><p class="q">3. How can a banker help?</p><p>Call your legislators before '
+             f'the session. A local banker’s voice carries.</p></div>{lnk("Find your legislators")}</div>')
+
+TS_DEADLINE = (f'<div class="st top">{k("Deadline spotlight", "⏰")}<div class="dlbig"><div class="cd"><b>8</b>'
+               f'<span>days left</span></div><div><h3>Mid-Winter Conference early rate ends Dec. 19</h3><p class="fine">'
+               f'Jan. 10-12, 2027 · Indian Wells, Calif. · <span class="samp">Sample deadline</span></p></div></div>'
+               f'<p><b class="lab">Why go:</b> IBA’s management conference for bank leaders, planned around the '
+               f'with sessions built for management teams.</p>{btn("Register at the early rate")}</div>')
+
+TS_QUIET = (f'<div class="st top"><p class="teeup">🌤️ <b>Quick one this week.</b> No single big story, so we’re '
+            f'going straight to the briefs. About a 2-minute read.</p></div>')
+
+TOPSLOTS = [
+    ("Full", "Real news or a ready feature. Photo, Zoom in, By the numbers.", "1 to 2 hours",
+     "Title, image, text with bold lead-ins, button", top_story(label="1 big thing · Full")),
+    ("Standard: a promoted brief", "Most weeks. Take the strongest brief and give it more room.", "20 minutes",
+     "Title, text with bold lead-ins, button", TS_STANDARD),
+    ("Short", "Quiet weeks with one clear thing to say.", "5 minutes", "Title, 2-line text, link", TS_SHORT),
+    ("📊 The big number", "A stat that stops the scroll: SBOI, land values, deposit data.", "15 minutes",
+     "Big text (64px, IBA blue) or a number image, then text", TS_NUMBER),
+    ("🔢 By the numbers", "A story told in 3 to 4 figures.", "15 minutes",
+     "Two-column text blocks for the figures, then text", TS_BYNUM),
+    ("💬 Quote of the week", "A regulator, lawmaker or IBA leader said something bankers should hear.",
+     "10 minutes", "Text block with a left border, attribution line", TS_QUOTE),
+    ("❓ What it means for your bank", "A rule or trend that needs a plain-English answer.", "30 minutes",
+     "Title, Q&A as bold lines plus text, button", TS_EXPLAIN),
+    ("🎤 3 questions with…", "Rotate an IBA, IBMC or IBIS staffer. Easy to collect by email.", "20 minutes",
+     "Image plus text, Q&A lines, link", TS_THREEQ),
+    ("⏰ Deadline spotlight", "A registration, comment period or survey that closes soon.", "10 minutes",
+     "Two-column: countdown image or big text, then details and button", TS_DEADLINE),
+    ("🌤️ Quiet week", "Rare. Nothing passes the talker test, so skip the slot and say so.", "1 minute",
+     "One text line under the masthead; briefs start next", TS_QUIET),
+]
+
+
+def topslot_pane():
+    tiles = "".join(
+        f'<div class="fl"><h3>{t}</h3><p><b>Use when:</b> {w}<br><b>Time to make:</b> {tm}<br>'
+        f'<b>In Constant Contact:</b> {cc}</p><div class="frame"><div class="em">{h}{nextup()}</div></div></div>'
+        for t, w, tm, cc, h in TOPSLOTS)
+    return (f'<section class="pane" id="p-topslot" hidden><div class="intro"><h2>The 1 big thing, 10 ways</h2>'
+            f'<p>Same slot every week, different size and format. Promote a brief most weeks, reach for a fallback '
+            f'format on slow ones, and never write something just to fill the space. Each tile shows the slot and '
+            f'where Banking briefs pick up.</p></div><div class="flavors">{tiles}</div></section>')
+
+
 def build():
     tabs, panes, strips = "", "", ""
     for v in VARIANTS:
@@ -624,6 +727,8 @@ def build():
               f'with a link to the full calendar. Swap any flavor into any layout.</p></div>'
               f'<div class="flavors">{fl}</div></section>')
     tabs += '<a class="tab" href="#dates" data-id="dates">Dates section ×3</a>'
+    panes += topslot_pane()
+    tabs += '<a class="tab" href="#topslot" data-id="topslot">1 big thing ×10</a>'
 
     legend = "".join(f'<span><i style="background:{c}"></i>{l}</span>' for k, (l, c) in KIND.items())
     overview = f"""
@@ -832,6 +937,26 @@ main{background:var(--desk);padding-block:28px 60px;min-height:70vh}
 .atxt b{display:block;color:#0b2d5b;font-size:16px;line-height:1.3}
 .atxt span{display:block;color:#5b6577;font-size:14px;line-height:1.35}
 .dur{font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;color:#0b2d5b;border:1.5px solid #9cc0e6;border-radius:999px;padding:7px 11px;background:#fff}
+.nextup{padding:14px 28px 18px;border-top:1px dashed #cfd6e0;opacity:.55}
+.sec-mini{font-weight:800;color:#111827;margin:0 0 4px!important}
+.ghost{margin:0!important;font-weight:600}
+.bn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:6px 0 14px}
+.bignum{font-size:68px;font-weight:800;color:#0054a6;letter-spacing:-.04em;line-height:1}
+.bnlab{font-size:18px;line-height:1.35;color:#111827;font-weight:600;margin:0!important}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.ngrid div{background:#f4f7fb;border-radius:12px;padding:12px 14px}
+.ngrid b{display:block;font-size:30px;line-height:1.1;color:#0054a6;letter-spacing:-.02em}
+.ngrid span{font-size:14px;color:#5b6577}
+.qw{margin:8px 0 8px;border-left:4px solid #0054a6;padding:2px 0 2px 16px;font-size:22px;line-height:1.35;font-weight:700;color:#111827}
+.who{font-size:14px;color:#5b6577}
+.samp{background:#fdf1dc;color:#8a5a12;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.qa .q{font-weight:800;color:#111827;margin:12px 0 2px!important}
+.avatar{width:96px;height:96px;border-radius:50%;background:#e3e7ee;color:#5b6577;font-size:13px;display:flex;align-items:center;justify-content:center}
+.dlbig{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin:6px 0 12px}
+.cd{background:#002e5d;color:#fff;border-radius:14px;text-align:center;padding:12px 4px}
+.cd b{display:block;font-size:40px;line-height:1;color:#fff!important}
+.cd span{font-size:12px}
+@container email (max-width:480px){.bn{grid-template-columns:1fr}.bignum{font-size:56px}.nextup{padding-left:18px;padding-right:18px}}
 .phone .frame{max-width:390px}
 .viewbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;font-size:14px;color:var(--soft)}
 .viewbar button{flex:none;font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
