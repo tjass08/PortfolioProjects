@@ -70,3 +70,16 @@ The mockups put a swappable “Brought to you by” banner inside the Member Spo
 - IBA updates that are internal or have no reader action.
 
 **Test for every item:** Is this new or useful to an Iowa banker, and can we say why in one line?
+
+## No-preview family (G-J)
+
+These layouts have no table of contents. Each one opens with a short tee-up, then goes straight into the top story. After that, every version follows the same order: 1 big thing, Banking briefs, Across Iowa, Member Spotlight, Dates (flavor 3), then Photo of the week. Each runs about 910 to 950 words, a 4-minute read.
+
+Each Banking brief is 2 to 3 sentences, with a link that says what the reader gets. Examples: “See what’s in the deal,” “Explore the county-by-county values” and “Read Gregg’s case for local deposits.”
+
+| Option | Tee-up | Brief style |
+| --- | --- | --- |
+| **G. Straight to it** (pick) | One line: “4-minute read. 1 big story, 5 briefs and 7 webinars to register for.” | Plain prose, with the why-it-matters in sentence two |
+| H. Hello and why | A two-sentence greeting that teases the top stories, plus a length note | Tagged, with a bold “Why it matters:” |
+| I. Editor’s note | A two-sentence note from the editor | Numbered 1 to 5 |
+| J. Stat bar | Four numbers: minutes, briefs, webinars, deadlines | Light cards with link buttons |

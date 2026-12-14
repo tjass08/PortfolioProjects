@@ -433,6 +433,137 @@ VARIANTS = [
     },
 ]
 
+# ---------------------------------------------------------------- no-preview family (G-J)
+BRIEF = [
+    ("House and Senate ag leaders reached a bipartisan deal on a five-year farm bill, the first full one since "
+     "2018. It would raise guaranteed farm ownership loans to $3.5 million and operating loans to $3 million, "
+     "giving ag lenders room to serve larger operations. Congress wants it done by year-end.",
+     ["See what’s in the deal", "Urge Congress to pass it"]),
+    ("Federal regulators finalized CAMELS changes that weigh real risks to a bank’s financial condition over its "
+     "policies, procedures and documentation. The OCC plans its own proposal soon.",
+     ["See the final CAMELS changes"]),
+    ("Two public investment trusts grew to $2.68 billion in fiscal 2026, but just 4.4% sits with Iowa-based "
+     "institutions, according to a Common Sense Institute report cited by IBA President and CEO Adam Gregg. "
+     "Expect public deposits to come up in the 2027 session.",
+     ["Read Gregg’s case for local deposits"]),
+    ("Iowa State University’s 2026 survey puts the average acre at $11,912, up 3.1%. After inflation, values "
+     "fell 0.9% as higher rates, input costs and lower crop prices weighed on the market.",
+     ["Explore the county-by-county values"]),
+    ("The ABA named Lilia Horder senior vice president for agricultural and rural banking. The USDA veteran will "
+     "lead ABA’s ag advocacy and its Agricultural and Rural Bankers Committee.",
+     ["Meet ABA’s new ag lead"]),
+]
+WHY_SPLIT = [  # (what happened, why it matters) for the labeled style
+    ("A bipartisan five-year farm bill deal would raise guaranteed farm ownership loans to $3.5 million and "
+     "operating loans to $3 million.", "More room for ag lenders to serve larger operations, if Congress passes it by year-end."),
+    ("Regulators finalized CAMELS changes that weigh financial risk over policies and paperwork.",
+     "Ratings should track what can actually hurt your bank. The OCC has its own proposal coming."),
+    ("Public investment trusts hit $2.68 billion, but just 4.4% sits with Iowa institutions, Adam Gregg writes.",
+     "Local public deposits fund local loans, and it’s a likely 2027 legislative issue."),
+    ("ISU puts Iowa farmland at $11,912 an acre, up 3.1%, but down 0.9% after inflation.",
+     "Watch collateral values in your ag book."),
+    ("The ABA named USDA veteran Lilia Horder its SVP for agricultural and rural banking.",
+     "A direct line to ABA advocacy for Iowa ag lenders."),
+]
+
+
+def links(ls):
+    return " &nbsp; ".join(lnk(l) for l in ls)
+
+
+def briefs_prose():
+    out = sec("⚡", "Banking briefs")
+    for n, (txt, ls) in zip(NEWS, BRIEF):
+        out += f'<div class="st"><h3>{n["emoji"]} {n["hed"]}</h3><p>{txt}</p><p>{links(ls)}</p></div>'
+    return out
+
+
+def briefs_labeled():
+    out = sec("⚡", "Banking briefs", "Policy, regulation and industry news, most urgent first.")
+    for n, (what, why), (_, ls) in zip(NEWS, WHY_SPLIT, BRIEF):
+        out += (f'<div class="st">{tag(n["tag"])}<h3>{n["emoji"]} {n["hed"]}</h3><p>{what} '
+                f'<b class="lab">Why it matters:</b> {why}</p><p>{links(ls)}</p></div>')
+    return out
+
+
+def briefs_numbered():
+    out = sec("⚡", "Banking briefs", "Five things Iowa bankers should know this week.")
+    for i, (n, (txt, ls)) in enumerate(zip(NEWS, BRIEF), 1):
+        out += (f'<div class="st num"><span class="n">{i}</span><div><h3>{n["hed"]}</h3><p>{txt}</p>'
+                f'<p>{links(ls)}</p></div></div>')
+    return out
+
+
+def briefs_cards():
+    out = sec("⚡", "Banking briefs")
+    for n, (txt, ls) in zip(NEWS, BRIEF):
+        pills = "".join(f'<a class="pill" href="#">{l} →</a>' for l in ls)
+        out += (f'<div class="card bc">{tag(n["tag"])}<h3>{n["emoji"]} {n["hed"]}</h3><p>{txt}</p>'
+                f'<div class="pills">{pills}</div></div>')
+    return out
+
+
+def mast_bare(teeup):
+    return (f'<div class="mast"><div class="word">Bank Note<span>.</span></div>'
+            f'<div class="meta">{DATE} · Iowa Bankers Association</div>{teeup}</div>')
+
+
+TEE_LINE = '<p class="teeup">⏱️ <b>4-minute read.</b> 1 big story, 5 briefs and 7 webinars to register for.</p>'
+TEE_HELLO = ('<p class="hello">👋 Good morning. The 2027 session is a month out, and we now know who’s holding the '
+             'gavels. Plus: a farm bill deal and CAMELS changes.</p>'
+             '<p class="teeup soft">📏 Today’s Bank Note: about 900 words, a 4-minute read.</p>')
+TEE_NOTE = ('<div class="note"><p>✍️ <b>From the editor:</b> Short one this week, about 4 minutes. The Capitol '
+            'is filling its committee chairs, and two of them will shape every bank bill in 2027. Start there.</p>'
+            '<p class="fine">— The Bank Note team</p></div>')
+TEE_STATS = ('<div class="stats"><div><b>4</b><span>min read</span></div><div><b>5</b><span>briefs</span></div>'
+             '<div><b>7</b><span>webinars</span></div><div><b>2</b><span>deadlines</span></div></div>')
+
+
+def no_toc(teeup, briefs, closer_extra=""):
+    return [("mast", mast_bare(teeup)), ("top", top_story()), ("ad", A_ADS[0]), ("news", briefs),
+            ("ad", A_ADS[1]), ("community", community()), ("spot", spotlight()), ("dates", dates_compact()),
+            ("ad", A_ADS[2]), ("closer", photo_week() + signoff())]
+
+
+VARIANTS += [
+    {"id": "straight", "name": "G. Straight to it", "family": "No preview",
+     "pitch": "A one-line tee-up, then the 1 big thing. Briefs are 2-3 sentences of plain prose with specific links.",
+     "parts": no_toc(TEE_LINE, briefs_prose()),
+     "good": ["The top story is on the first screen, right under one line that sets expectations.",
+              "Briefs read like a person wrote them, with no labels to scan past.",
+              "Every link says what you get: “See what’s in the deal,” “Explore the county-by-county values.”"],
+     "watch": ["No labels means the “why it matters” has to be in the second sentence every time.",
+               "Readers can’t see Spotlight or Dates until they scroll, so watch those clicks."],
+     "best": "My pick in this family. Closest to Axios with the least to write."},
+    {"id": "hello", "name": "H. Hello and why", "family": "No preview",
+     "pitch": "A two-sentence greeting that teases the top stories, a length note, then tagged briefs with a "
+              "bold “Why it matters.”",
+     "parts": no_toc(TEE_HELLO, briefs_labeled()),
+     "good": ["The greeting does a preview’s job in two sentences, without a list.",
+              "“Why it matters” is always in the same spot, so skimmers find it.",
+              "Tags show policy vs. industry without splitting the news."],
+     "watch": ["The greeting needs a fresh line each week.",
+               "Tags plus labels add a little visual noise."],
+     "best": "Weeks with two or three stories worth teasing."},
+    {"id": "editor", "name": "I. Editor’s note", "family": "No preview",
+     "pitch": "A short editor’s note says how long the issue is and where to start. Briefs are numbered 1 to 5.",
+     "parts": no_toc(TEE_NOTE, briefs_numbered()),
+     "good": ["Feels personal, and tells readers what matters most this week.",
+              "Numbers make the briefs feel finite: five things, done."],
+     "watch": ["A note that runs long becomes the old feature intro. Keep it to 2 sentences.",
+               "Numbering means the order is the ranking, so be deliberate."],
+     "best": "Weeks where one story clearly matters most."},
+    {"id": "stat-bar", "name": "J. Stat bar", "family": "No preview",
+     "pitch": "A slim bar of four numbers as the tee-up. Briefs sit in light cards with link buttons.",
+     "parts": no_toc(TEE_STATS, briefs_cards()),
+     "good": ["Length and the webinar count are visible at a glance, which nudges Education clicks.",
+              "Button-style links are easy to tap on a phone."],
+     "watch": ["Cards take more vertical space than plain rows.",
+               "The bar needs four honest numbers every week."],
+     "best": "Phone-heavy audiences, and weeks with a big webinar slate."},
+]
+
+
 KIND = {  # label, colour for the hierarchy strip
     "mast": ("Masthead", "#c7cdd6"), "preview": ("Preview", "#7f8ba0"), "top": ("1 big thing", "#002e5d"),
     "news": ("News", "#0054a6"), "community": ("Across Iowa", "#2f855a"), "spot": ("Spotlight", "#b7791f"),
@@ -502,6 +633,7 @@ def build():
    <p><b>Your question, answered:</b> yes, lump the news together. Readers sort by “does this affect my bank,”
    not by “policy vs. industry.” Tags keep the type visible without adding headers. IBA items with a news hook
    (the public funds column) go in the news. Ceremonial IBA items (the portrait) go to Across Iowa.</p>
+   <p><b>No-preview family (G-J):</b> if you’d rather skip the table of contents, go with <b>G, Straight to it</b>. One line sets the length, the top story starts on the first screen, and every brief is 2-3 sentences with a link that says exactly what you’ll get.</p>
    <p><b>The arc:</b> each layout runs from serious news to lighter member stories and ends on the Photo of the
    week, so no issue ends dark.</p>
   </div>
@@ -560,7 +692,7 @@ main{background:var(--desk);padding-block:28px 60px;min-height:70vh}
 .cmp h3{margin:0 0 8px;font-size:17px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-bottom:14px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px}
 .col{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px}
 .col b{font-size:14px;line-height:1.25;min-height:2.5em}
 .col:hover .bar{outline:2px solid var(--blue);outline-offset:2px}
@@ -569,9 +701,9 @@ main{background:var(--desk);padding-block:28px 60px;min-height:70vh}
 .flavors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1500px;align-items:start}
 .fl h3{margin:0 0 4px;font-size:18px}.fl>p{margin:0 0 12px;color:var(--soft);font-size:15px}
 @media(max-width:1180px){.flavors{grid-template-columns:minmax(0,1fr)}.fl .frame{max-width:620px}}
-@media(max-width:980px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.ovw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.ovw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.notes{position:static;order:-1}}
-@media(max-width:600px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{height:340px}}
+@media(max-width:600px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.bar{height:340px}}
 
 /* ---------- the email ---------- */
 .frame{container:email/inline-size;max-width:620px;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line);border-radius:12px;overflow:hidden}
@@ -675,6 +807,22 @@ main{background:var(--desk);padding-block:28px 60px;min-height:70vh}
  .evr{grid-template-columns:1fr auto}.evr .d{grid-column:1/-1}
  .em h3.big{font-size:23px}
 }
+.teeup{font-size:16px;margin:0 0 6px!important;color:#273142}
+.teeup.soft{font-size:14px;color:#5b6577}
+.note{background:#fff8eb;border-radius:12px;padding:14px 16px;margin:4px 0 8px}
+.note p{margin:0 0 4px!important}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #e3e7ee;border-radius:12px;margin:2px 0 8px}
+.stats div{padding:10px 8px;text-align:center;border-left:1px solid #e3e7ee}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:24px;line-height:1.1;color:#0054a6}
+.stats span{font-size:12px;color:#5b6577}
+.num{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px}
+.num .n{font-size:30px;font-weight:800;color:#0054a6;line-height:1.1}
+.bc{margin:12px 28px}
+.bc h3{margin-top:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#fff;border:1.5px solid #0054a6;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;text-decoration:none}
+@container email (max-width:480px){.bc{margin-left:12px;margin-right:12px}.num{grid-template-columns:30px minmax(0,1fr)}.num .n{font-size:24px}}
 .phone .frame{max-width:390px}
 .viewbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;font-size:14px;color:var(--soft)}
 .viewbar button{flex:none;font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
@@ -683,7 +831,7 @@ main{background:var(--desk);padding-block:28px 60px;min-height:70vh}
 
 <header class="top gut">
  <h1>Bank Note layout options</h1>
- <p>The Dec. 11, 2026, issue rebuilt six ways, plus three takes on the dates section. Same stories in every version, so you’re only judging the order.</p>
+ <p>The Dec. 11, 2026, issue rebuilt 10 ways, plus three takes on the dates section. G through J skip the preview and go straight to the top story. Same stories in every version, so you’re only judging the order.</p>
  <nav class="tabs" id="tabs">{{TABS}}</nav>
 </header>
 <main class="gut" id="main">
