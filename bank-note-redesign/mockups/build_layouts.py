@@ -683,6 +683,105 @@ TOPSLOTS = [
 ]
 
 
+# ---------------------------------------------------------------- dates: horizontal variations
+def _head():
+    return sec("🗓️", "Dates and deadlines") + f'<div class="pad">{deadlines()}'
+
+
+def _wl(d, dt, t):
+    return f'<a href="#">{t}</a>'
+
+
+def _days():
+    days = {}
+    for d, dt, t in WEBINARS:
+        days.setdefault((d, dt), []).append(t)
+    return days
+
+
+def hd_two_col():
+    days = list(_days().items())
+    def col(ds):
+        return "".join(f'<p class="dh2">{d}, {dt}</p>' + "".join(f'<a class="wt" href="#">{t}</a>' for t in ts)
+                       for (d, dt), ts in ds)
+    ev = "".join(f'<li><span class="d">{dt}</span><a href="#">{t}</a></li>' for dt, t, p, f in EVENTS)
+    return (_head() + f'<p class="shelf">💻 Webinars next week</p><div class="hcols"><div>{col(days[:2])}</div>'
+            f'<div>{col(days[2:])}</div></div><p class="shelf">🏫 Events</p><ul class="hl ev2">{ev}</ul>'
+            f'{resources()}</div>')
+
+
+def hd_by_day():
+    rows = "".join(f'<p class="dayrow"><b>{d}, {dt}:</b> ' + " · ".join(f'<a href="#">{t}</a>' for t in ts) + '</p>'
+                   for (d, dt), ts in _days().items())
+    ev = " · ".join(f'<b>{dt}</b> <a href="#">{t}</a>' for dt, t, p, f in EVENTS)
+    return (_head() + f'<p class="shelf">💻 Webinars next week</p>{rows}'
+            f'<p class="shelf">🏫 Coming up</p><p class="dayrow">{ev}</p>{resources()}</div>')
+
+
+def hd_runin():
+    web = " · ".join(f'<b>{dt}</b> <a href="#">{t}</a>' for d, dt, t in WEBINARS)
+    ev = " · ".join(f'<b>{dt}</b> <a href="#">{t}</a> ({p})' for dt, t, p, f in EVENTS)
+    return (_head() + f'<p class="runin"><b class="rl">💻 Webinars:</b> {web}</p>'
+            f'<p class="runin"><b class="rl">🏫 Events:</b> {ev}</p>'
+            f'<p class="fine">🗓️ <a href="#">Full calendar</a> · 🎓 <a href="#">Education and training</a> · '
+            f'✉️ <a href="#">Contact IBA Education</a></p></div>')
+
+
+def hd_week_strip():
+    cols = "".join(f'<div class="dcol"><p class="dh">{d}<b>{dt.split()[1]}</b></p>' +
+                   "".join(f'<a href="#">{t}</a>' for t in ts) + '</div>' for (d, dt), ts in _days().items())
+    ev = "".join(f'<div class="dcol ev"><p class="dh">{dt}</p><a href="#">{t}</a><span class="fine">{p}</span></div>'
+                 for dt, t, p, f in EVENTS if f)
+    return (_head() + f'<p class="shelf">💻 Webinars, week of Dec. 14</p><div class="strip">{cols}</div>'
+            f'<p class="shelf">🏫 Featured events</p><div class="strip s3">{ev}</div>'
+            f'<p>{lnk("See all upcoming events")}</p></div>')
+
+
+def hd_three_col():
+    dl = "".join(f'<li>{e} <a href="#">{h}</a></li>' for e, h, s, c in DEADLINES)
+    web = "".join(f'<li><span class="d">{dt}</span><a href="#">{t}</a></li>' for d, dt, t in WEBINARS)
+    ev = "".join(f'<li><span class="d">{dt}</span><a href="#">{t}</a></li>' for dt, t, p, f in EVENTS)
+    return (sec("🗓️", "Dates and deadlines") +
+            f'<div class="pad"><div class="hcols c3"><div><p class="shelf">⏰ Deadlines</p><ul class="hl">{dl}</ul></div>'
+            f'<div><p class="shelf">💻 Webinars</p><ul class="hl">{web}</ul></div>'
+            f'<div><p class="shelf">🏫 Events</p><ul class="hl">{ev}</ul></div></div>{resources()}</div>')
+
+
+def hd_title_date():
+    web = "".join(f'<li><a href="#">{t}</a> <span class="dd">{dt}</span></li>' for d, dt, t in WEBINARS)
+    ev = "".join(f'<li><a href="#">{t}</a> <span class="dd">{dt} · {p}</span></li>' for dt, t, p, f in EVENTS)
+    return (_head() + f'<div class="hcols"><div><p class="shelf">💻 Webinars</p><ul class="hl tight">{web}</ul></div>'
+            f'<div><p class="shelf">🏫 Events</p><ul class="hl tight">{ev}</ul></div></div>{resources()}</div>')
+
+
+HDATES = [
+    ("Baseline: Flavor 3 (today)", "Your current pick, stacked, for comparison.",
+     "Text blocks and a table", dates_compact(), "base"),
+    ("1. One line per day", "Each day’s webinars on a single line, separated by dots. Events run together below.",
+     "One text block. Bold the day, link each title", hd_by_day(), ""),
+    ("2. Run-in paragraph", "Every webinar in one flowing paragraph, events in another. The shortest option.",
+     "One text block. Bold the dates, link each title", hd_runin(), ""),
+    ("3. Week strip", "Four day columns across, like a mini calendar. Featured events in three columns below.",
+     "A four-column layout (or two 2-column rows), plus a three-column layout", hd_week_strip(), ""),
+    ("4. Three columns", "Deadlines, webinars and events all side by side. Everything at a glance on desktop.",
+     "One three-column layout, a text block in each", hd_three_col(), ""),
+    ("5. Title first, date after", "Webinars and events side by side, title first with a small date after. About the "
+     "same height as Flavor 3, so pick it for the look, not the space.", "One two-column layout, a text block in each", hd_title_date(), ""),
+]
+
+
+def hdates_pane():
+    tiles = "".join(
+        f'<div class="fl" data-base="{b}"><h3>{t}</h3><p>{w}<br><b>In Constant Contact:</b> {cc}</p>'
+        f'<p class="hmeas"></p><div class="frame"><div class="em">{h}</div></div></div>'
+        for t, w, cc, h, b in HDATES)
+    return (f'<section class="pane" id="p-hdates" hidden><div class="intro"><h2>Dates and deadlines, laid out '
+            f'flatter</h2><p>Five ways to keep Flavor 3’s plain, linked text while using the width instead of '
+            f'stacking. Every webinar still has its own link. Heights below are measured live at the current preview '
+            f'width. Constant Contact stacks columns on phones, so the savings show up mostly on desktop. The '
+            f'one-line options (1 and 2) save space on phones too.</p></div><div class="flavors">{tiles}</div></section>')
+
+
 def topslot_pane():
     tiles = "".join(
         f'<div class="fl"><h3>{t}</h3><p><b>Use when:</b> {w}<br><b>Time to make:</b> {tm}<br>'
@@ -727,6 +826,8 @@ def build():
               f'with a link to the full calendar. Swap any flavor into any layout.</p></div>'
               f'<div class="flavors">{fl}</div></section>')
     tabs += '<a class="tab" href="#dates" data-id="dates">Dates section ×3</a>'
+    panes += hdates_pane()
+    tabs += '<a class="tab" href="#hdates" data-id="hdates">Dates, flatter ×5</a>'
     panes += topslot_pane()
     tabs += '<a class="tab" href="#topslot" data-id="topslot">1 big thing ×10</a>'
 
@@ -957,6 +1058,35 @@ main{background:var(--desk);padding-block:28px 60px;min-height:70vh}
 .cd b{display:block;font-size:40px;line-height:1;color:#fff!important}
 .cd span{font-size:12px}
 @container email (max-width:480px){.bn{grid-template-columns:1fr}.bignum{font-size:56px}.nextup{padding-left:18px;padding-right:18px}}
+.hcols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hcols.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hl{list-style:none;padding:0!important;margin:0 0 6px;font-size:15px;line-height:1.35}
+.hl li{padding:6px 0;border-top:1px solid #e3e7ee}
+.hl .d{display:block}
+.hl a{text-decoration:none;font-weight:600}
+.hl.tight li{padding:5px 0}
+.dd{font-size:13px;color:#5b6577;white-space:nowrap}
+.dayrow{font-size:15px;line-height:1.5;margin:0 0 8px!important}
+.dayrow a{font-weight:600;text-decoration:none}
+.runin{font-size:15px;line-height:1.6}
+.runin a{font-weight:600;text-decoration:none}
+.rl{display:block;margin-bottom:2px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.strip.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dcol{border-top:3px solid #0054a6;padding-top:6px;font-size:14px;line-height:1.3;display:flex;flex-direction:column;gap:8px}
+.dcol a{font-weight:600;text-decoration:none}
+.dcol.ev{border-top-color:#b7791f;gap:3px}
+.dh{margin:0!important;font-size:12px;font-weight:700;color:#5b6577}
+.dh b{font-size:20px;color:#111827;margin-left:4px}
+#p-hdates .flavors{grid-template-columns:repeat(auto-fill,minmax(min(600px,100%),1fr));max-width:1280px}
+#p-hdates .fl .frame{max-width:600px}
+.phone #p-hdates .fl .frame{max-width:390px}
+.dh2{font-size:13px;font-weight:800;color:#0054a6;margin:8px 0 2px!important}
+.wt{display:block;font-size:15px;line-height:1.35;font-weight:600;text-decoration:none;padding:3px 0}
+.hl.ev2{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+@container email (max-width:480px){.hl.ev2{grid-template-columns:1fr}}
+.hmeas{font-size:13px!important;font-weight:700;color:var(--blue)!important;min-height:1.4em}
+@container email (max-width:480px){.hcols,.hcols.c3,.strip,.strip.s3{grid-template-columns:1fr;gap:0}}
 .phone .frame{max-width:390px}
 .viewbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;font-size:14px;color:var(--soft)}
 .viewbar button{flex:none;font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
@@ -986,6 +1116,12 @@ main{background:var(--desk);padding-block:28px 60px;min-height:70vh}
  const set=ph=>{m.classList.toggle('phone',ph);d.setAttribute('aria-pressed',!ph);p.setAttribute('aria-pressed',ph);try{localStorage.setItem('bn-view',ph?'p':'d')}catch(e){}};
  d.onclick=()=>set(false); p.onclick=()=>set(true);
  try{if(localStorage.getItem('bn-view')==='p')set(true)}catch(e){}
+
+ const meas=()=>{const tiles=[...document.querySelectorAll('#p-hdates .fl')];if(!tiles.length)return;
+  const base=tiles.find(t=>t.dataset.base==='base');const bh=base.querySelector('.em').offsetHeight;
+  tiles.forEach(t=>{const h=t.querySelector('.em').offsetHeight;if(!h)return;const m=t.querySelector('.hmeas');
+   const d=Math.round((1-h/bh)*100);m.textContent=t===base?h+' px tall at this width':h+' px tall · '+(d>0?d+'% shorter than':d<0?(-d)+'% taller than':'same as')+' Flavor 3';});};
+ const ro=new ResizeObserver(meas);document.querySelectorAll('#p-hdates .em').forEach(e=>ro.observe(e));
  document.querySelectorAll('.em a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 }
 </script>
