@@ -405,6 +405,7 @@ footer{margin:40px 0 30px}
 .br-g.me .br-seed{background:var(--iowa); color:var(--iowa-gold); border-color:var(--iowa)}
 .br-line{font-size:11.5px; color:var(--ink-soft); margin-top:6px; font-family:var(--font-mono)}
 .br-site{font-size:11.5px; color:var(--muted); margin-top:2px}
+.br-flag{font-size:11.5px; font-weight:600; color:var(--live); margin-top:5px; line-height:1.35}
 .br-path{margin-top:16px; padding-top:14px; border-top:1px dashed var(--line)}
 .br-path h4{font-family:var(--font-display); text-transform:uppercase; letter-spacing:.08em; font-size:11.5px; font-weight:600; color:var(--ink); margin:0 0 9px}
 .br-steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
@@ -450,45 +451,45 @@ footer{margin:40px 0 30px}
    Leagues: college (conf tabs), nfl (primetime filter), hs (metro).
    ============================================================================ */
 const DATA = {
-  updated: "Dec 10, 2026",
+  updated: "Dec 17, 2026",
 
   edition: {
-    label: "Week 15 Edition",
-    date: "Bracket Week · Dec 10–14, 2026",
-    briefing: "<b>Iowa is in — and it's going to Knoxville.</b> The Hawkeyes (10–2) were the <b>last at-large team in</b>, earning the <b>No. 11 seed</b> and a first-round road game at <b>No. 6 Tennessee</b> on <b>Saturday, Dec 19 at 11 a.m. CT</b> (ABC/ESPN). Books have the Vols about <b>4-point favorites</b> with the <b>lowest total of the round (~37)</b> — a defense-and-run-game slugfest that suits Iowa. Win, and it's <b>No. 3 Notre Dame in the Cotton Bowl</b> on Jan 1. This weekend the Hawkeyes are idle; college football's slate is <b>Army–Navy</b> (Sat, 2 p.m. CT, CBS) and Heisman night. <b>Iowa State</b> (6–6) is Memphis-bound for the <b>Liberty Bowl vs LSU</b> (Jan 2). The <b>Vikings (9–3)</b> open the week <b>Thursday night at New England</b> (7:15 p.m. CT, Prime Video) as roughly 5-point favorites."
+    label: "Week 16 Edition",
+    date: "Playoff Weekend · Dec 17–21, 2026",
+    briefing: "<b>Playoff weekend is here — and Iowa goes Saturday.</b> The No. 11 Hawkeyes (10–2) visit No. 6 Tennessee for the <b>first Playoff game in program history</b>, <b>Sat, Dec 19 at 11 a.m. CT on ABC/ESPN</b>. The Vols are 3.5–4.5-point favorites with the round's lowest total (~37); they'll start QB George MacIntyre after freshman Faizon Brandon's season-ending knee injury, while Iowa lists RB Kamari Moulton, WR KJ Parker and DB Tyler Brown out. The Playoff opens Friday night with <b>Indiana at BYU</b> (7 p.m. CT, ESPN), and <b>Texas Tech–Miami</b> (Sat, 6:30 p.m. CT) is clouded by a ruling that left Tech QB Thomas Castellanos ineligible. In the NFL, the <b>Vikings (10–3)</b> — 10–9 winners at New England — host the <b>Lions (10–3) on Sunday night</b> (7:20 p.m. CT, NBC) with the NFC North in play; the 11–2 Bears visit Buffalo on Saturday night. Last weekend, Army beat Navy 27–24 and Ohio State's Jeremiah Smith won the Heisman."
   },
 
   storylines: [
-    { lg:"college", t:"Iowa gets Tennessee in Knoxville", d:"The No. 11 seed — the last at-large team in — visits No. 6 Tennessee Sat, Dec 19 (11 a.m. CT, ABC/ESPN). The Vols are ~4-point favorites; the ~37 total is the lowest of the round." },
-    { lg:"college", t:"The winner draws Notre Dame", d:"The Iowa–Tennessee winner meets No. 3 Notre Dame in the Cotton Bowl on Jan 1, while Georgia, Utah and Wake Forest wait on byes." },
-    { lg:"nfl", t:"Vikings (9–3) at the Patriots Thursday night", d:"Minnesota is a ~5-point favorite at Gillette Stadium; New England (7–5) is down to a backup quarterback. Playoff odds sit near 96–98%." },
-    { lg:"nfl", t:"The NFC North heats up", d:"The Bears (10–2) are 17-point favorites at Miami, the Lions (9–3) host the Titans, and Green Bay (7–5) hosts Buffalo on Sunday night." },
-    { lg:"college", t:"Iowa State is Memphis-bound", d:"The 6–6 Cyclones face 7–5 LSU in the Liberty Bowl on Sat, Jan 2 (6:30 p.m. CT, ABC)." },
+    { lg:"college", t:"Iowa's Playoff debut at Tennessee", d:"The No. 11 seed visits No. 6 Tennessee Sat, Dec 19 (11 a.m. CT, ABC/ESPN). The Vols are 3.5–4.5-point favorites; the ~37 total is the lowest of the round, and Tennessee starts George MacIntyre at QB." },
+    { lg:"college", t:"Texas Tech's quarterback is ineligible — for now", d:"A Kentucky appeals court dissolved the injunction that let Thomas Castellanos play; the CFP says Tech forfeits if he plays at Miami, and Tech says it will seek a restraining order." },
+    { lg:"nfl", t:"Lions at Vikings, Sunday night: 10–3 vs 10–3", d:"Minnesota is a ~4-point favorite at U.S. Bank Stadium; NFL.com puts the Vikings' division odds at 53% with a win and 8% with a loss." },
+    { lg:"nfl", t:"The 11–2 Bears visit the 11–2 Bills", d:"Chicago has won eight straight; a loss in Buffalo Saturday night would make Sunday's Lions–Vikings game a fight for the NFC North lead." },
+    { lg:"college", t:"The Playoff opens Friday: Indiana at BYU", d:"The Big Ten champion visits the Big 12's No. 8 seed at 7 p.m. CT on ESPN; BYU has flipped from underdog to a slim favorite (about −1.5)." },
   ],
 
   bigBoard: [
-    { lg:"college", away:"Iowa", aRank:11, home:"Tennessee", hRank:6, day:"SAT DEC 19", time:"11:00 AM", tv:"ABC/ESPN", tags:["CFP First Round","Iowa's debut","Next Saturday"], why:"Seeds 11 and 6 — Iowa's first Playoff game, at Neyland Stadium. Vols about −4, total ~37." },
-    { lg:"nfl", away:"Vikings", home:"Patriots", day:"THU", time:"7:15 PM", tv:"Prime Video", tags:["TNF","Vikings","NFC"], why:"Tyler's 9–3 Vikings open Week 14 in Foxborough as ~5-point favorites against a Patriots team on its backup QB." },
-    { lg:"college", away:"Navy", home:"Army", day:"SAT", time:"2:00 PM", tv:"CBS", tags:["Rivalry","Navy needs a win","Toss-up"], why:"The 127th Army–Navy game at MetLife Stadium — Navy (5–6) needs the win for bowl eligibility, and books are split on the favorite." },
-    { lg:"nfl", away:"Bills", home:"Packers", day:"SUN", time:"7:20 PM", tv:"NBC", tags:["SNF","NFC wild card","Vikings angle"], why:"Buffalo is a 2.5-point favorite in Green Bay; a Packers loss helps Minnesota's wild-card cushion." },
-    { lg:"nfl", away:"Bears", home:"Dolphins", day:"SUN", time:"12:00 PM", tv:"CBS", tags:["NFC North","Division leader"], why:"The 10–2 Bears — the NFC North leader — are 17-point favorites in Miami, the biggest spread of the week." },
-    { lg:"nfl", away:"Rams", home:"49ers", day:"SUN", time:"3:25 PM", tv:"FOX", tags:["NFC West","Wild-card race"], why:"The NFC's top seed (49ers, 11–1) hosts the 7–5 Rams, who are fighting for a wild-card spot." },
+    { lg:"college", away:"Iowa", aRank:11, home:"Tennessee", hRank:6, day:"SAT", time:"11:00 AM", tv:"ABC/ESPN", tags:["CFP First Round","Iowa's debut","Vols −4"], why:"The first Playoff game in Iowa's history: defense-first, run-first and the round's lowest total (~37). Tennessee starts QB George MacIntyre after Faizon Brandon's season-ending injury." },
+    { lg:"nfl", away:"Lions", home:"Vikings", day:"SUN", time:"7:20 PM", tv:"NBC", tags:["SNF","NFC North","Vikings"], why:"10–3 vs 10–3 with the division in play — NFL.com has Minnesota's NFC North odds at 53% with a win, 8% with a loss." },
+    { lg:"college", away:"Texas Tech", aRank:10, home:"Miami", hRank:7, day:"SAT", time:"6:30 PM", tv:"TNT", tags:["CFP First Round","QB eligibility","Highest total"], why:"The round's highest total (~64) — with Texas Tech QB Thomas Castellanos ruled ineligible and a forfeit threat unresolved." },
+    { lg:"college", away:"Indiana", aRank:9, home:"BYU", hRank:8, day:"FRI", time:"7:00 PM", tv:"ESPN", tags:["CFP First Round","Friday night","Toss-up"], why:"The Playoff's opening kickoff: Big Ten champ Indiana at BYU, now a slim home favorite (about −1.5)." },
+    { lg:"nfl", away:"Bears", home:"Bills", day:"SAT", time:"7:20 PM", tv:"CBS", tags:["NFC North","Division leader"], why:"The 11–2 Bears (eight straight wins) visit 11–2 Buffalo — a Chicago loss would make Sunday's Lions–Vikings game for the division lead." },
+    { lg:"college", away:"Boise State", aRank:12, home:"Texas", hRank:5, day:"SAT", time:"2:30 PM", tv:"TNT", tags:["CFP First Round","Upset watch"], why:"The Pac-12 champion's shot at a heavyweight: Texas is about a 19–20-point favorite." },
   ],
 
   superlatives: {
-    rivalry: { matchup:"Navy vs Army", text:"The 127th meeting of college football's most storied service rivalry — at MetLife Stadium, with Navy (5–6) needing a win to reach bowl eligibility and the betting line split between the two." },
-    stakes:  { matchup:"Vikings at Patriots", text:"A win puts Minnesota at 10–3 and keeps the heat on Chicago and Detroit; a loss lets the 7–5 pack (Green Bay, Seattle, the Rams) creep closer in the wild-card race." },
-    upset:   { matchup:"Giants over Seahawks", text:"The division-leading Giants are about 7-point underdogs in Seattle — an upset would protect their NFC East lead and the NFC's No. 3 seed." },
+    rivalry: { matchup:"Lions at Vikings", text:"The NFC North's two 10–3 teams meet on Sunday Night Football at U.S. Bank Stadium. Detroit won the first meeting, and NFL.com's model swings Minnesota's division odds from 8% (loss) to 53% (win)." },
+    stakes:  { matchup:"Iowa at Tennessee", text:"One game, Iowa's first Playoff appearance: the winner meets No. 3 Notre Dame in the Cotton Bowl on Jan 1; the loser's season is over." },
+    upset:   { matchup:"Texas Tech at Miami", text:"The Red Raiders are about 7-point underdogs in the round's highest-scoring game — but their quarterback's eligibility (and a possible forfeit) hangs over the night." },
   },
 
   iowaSpotlight: {
-    text: "<b>Iowa (10–2)</b> is in the 12-team Playoff for the first time — the <b>No. 11 seed</b>, the last at-large team in (ahead of USC). The Hawkeyes won their last five by a combined <b>147–41</b> and now travel to <b>No. 6 Tennessee (10–2)</b> on <b>Sat, Dec 19 at 11 a.m. CT</b> (ABC/ESPN). Kirk Ferentz, 71, in his 28th season, said nobody would have predicted this. <b>Iowa State (6–6)</b> will face LSU in the Liberty Bowl.",
+    text: "<b>Iowa (10–2)</b> makes its Playoff debut: the <b>No. 11 seed at No. 6 Tennessee (10–2), Sat, Dec 19 at 11 a.m. CT</b> (ABC/ESPN). Kirk Ferentz's Hawkeyes won their last five by a combined <b>147–41</b> and are roughly 4-point underdogs. <b>Iowa State (6–6)</b> is idle until the Liberty Bowl against LSU on Jan 2.",
     bullets: [
-      "<b>The line:</b> Tennessee about −4 (opened −6), total ~37 — the lowest of the round. Kalshi has the Vols at ~63% to win, so Iowa's market-implied chance is roughly one in three.",
-      "<b>The style clash:</b> Tennessee is run-first (RB DeSean Bishop: 1,066 yards, 13 TDs) and averages about four sacks a game; Iowa's line allowed just 13 sacks all year — the fewest in the Big Ten.",
-      "<b>Health:</b> safety Xavier Styles and RB LJ Phillips are expected back; RB Kamari Moulton hasn't played since October.",
+      "<b>The line:</b> Tennessee −3.5 to −4.5 (it opened −6), total 36.5–37.5. ESPN's FPI gives the Vols 61%; sportsbook moneylines put Iowa at roughly one in three.",
+      "<b>The quarterbacks:</b> Tennessee starts George MacIntyre (66.3%, 1,206 yards, 5 TDs) after freshman Faizon Brandon's season-ending knee injury; Hank Brown leads Iowa.",
+      "<b>Availability:</b> Iowa lists RB Kamari Moulton, WR KJ Parker and DB Tyler Brown out; WR Brody Schaffer is questionable and DB Jacob Wallace is probable. Reports update Thursday and Friday, with a final one 90 minutes before kickoff.",
+      "<b>The style:</b> about 57% of Tennessee's offensive yards come on the ground (RB DeSean Bishop: 1,066 yards, 13 TDs) against one of the nation's best run defenses; the Vols' pass rush set a program record with 51 sacks.",
       "<b>If Iowa wins:</b> No. 3 Notre Dame in the Cotton Bowl (Fri, Jan 1, Arlington); the Sugar Bowl semifinal would follow on Jan 15.",
-      "<b>Iowa State</b> (6–6) meets LSU (7–5) in the Liberty Bowl — Sat, Jan 2, 6:30 p.m. CT, ABC, Memphis.",
     ],
   },
 
@@ -496,13 +497,13 @@ const DATA = {
 
   bracket: {
     title: "The 12-Team Bracket",
-    sub: "Official field · revealed Sun, Dec 6",
-    intro: "Seeds 1–4 — <b>Georgia, Utah, Notre Dame and Wake Forest</b> — have first-round byes. Seeds 5–12 play <b>Dec 18–19 on the higher seed's campus</b>, and the winners head to the bowl-game quarterfinals. <b>Iowa</b> (gold) is the No. 11 seed.",
-    first: { h:"First round", sub:"Dec 18–19 · at the higher seed", games:[
-      { date:"FRI DEC 18", time:"7:00 PM", tv:"ESPN", away:{seed:9,name:"Indiana"}, home:{seed:8,name:"BYU"}, line:"Indiana −1.5 to −2.5", ou:"43", site:"LaVell Edwards Stadium · Provo, Utah" },
-      { date:"SAT DEC 19", time:"11:00 AM", tv:"ABC/ESPN", me:true, away:{seed:11,name:"Iowa"}, home:{seed:6,name:"Tennessee"}, line:"Tennessee about −4 (opened −6)", ou:"37", site:"Neyland Stadium · Knoxville, Tenn." },
-      { date:"SAT DEC 19", time:"2:30 PM", tv:"TNT", away:{seed:12,name:"Boise State"}, home:{seed:5,name:"Texas"}, line:"Texas about −21", ou:"51", site:"Darrell K Royal Stadium · Austin, Texas" },
-      { date:"SAT DEC 19", time:"6:30 PM", tv:"TNT", away:{seed:10,name:"Texas Tech"}, home:{seed:7,name:"Miami"}, line:"Miami −6.5", ou:"64", site:"Hard Rock Stadium · Miami Gardens, Fla." },
+    sub: "First round · Dec 18–19",
+    intro: "The Playoff opens this weekend: seeds 5–12 play <b>Fri–Sat on the higher seed's campus</b> and the winners advance to the bowl-game quarterfinals. Seeds 1–4 — <b>Georgia, Utah, Notre Dame and Wake Forest</b> — have byes. <b>Iowa</b> (gold) is the No. 11 seed.",
+    first: { h:"First round", sub:"at the higher seed", games:[
+      { date:"FRI DEC 18", time:"7:00 PM", tv:"ESPN", away:{seed:9,name:"Indiana"}, home:{seed:8,name:"BYU"}, line:"BYU about −1.5 (Indiana opened −2.5)", ou:"44", flag:"BYU DE Bodie Schoonover is out", site:"LaVell Edwards Stadium · Provo, Utah" },
+      { date:"SAT DEC 19", time:"11:00 AM", tv:"ABC/ESPN", me:true, away:{seed:11,name:"Iowa"}, home:{seed:6,name:"Tennessee"}, line:"Tennessee −3.5 to −4.5 (opened −6)", ou:"37", flag:"Vols QB Faizon Brandon out; Iowa RB Kamari Moulton out", site:"Neyland Stadium · Knoxville, Tenn." },
+      { date:"SAT DEC 19", time:"2:30 PM", tv:"TNT", away:{seed:12,name:"Boise State"}, home:{seed:5,name:"Texas"}, line:"Texas −18.5 to −20.5", ou:"51.5", site:"Darrell K Royal Stadium · Austin, Texas" },
+      { date:"SAT DEC 19", time:"6:30 PM", tv:"TNT", away:{seed:10,name:"Texas Tech"}, home:{seed:7,name:"Miami"}, line:"Miami −6.5 to −7", ou:"64", flag:"Texas Tech QB Thomas Castellanos ruled ineligible — status unresolved", site:"Hard Rock Stadium · Miami Gardens, Fla." },
     ]},
     quarters: { h:"Quarterfinals", sub:"Bowl games · seeds 1–4 enter here", games:[
       { date:"WED DEC 30", bowl:"Fiesta Bowl", top:{seed:2,name:"Utah"}, vs:"Miami / Texas Tech winner", site:"Glendale, Ariz." },
@@ -516,40 +517,40 @@ const DATA = {
       { when:"Fri, Jan 15", what:"Sugar Bowl semifinal", sub:"vs the Fiesta Bowl winner" },
       { when:"Mon, Jan 25", what:"National Championship", sub:"Allegiant Stadium · Las Vegas" },
     ]},
-    note: "Lines are snapshots from Dec 6–10 (books differ by a point or so and keep moving). The Orange Bowl semifinal (Thu, Jan 14) pairs the Rose and Peach winners; the Sugar Bowl (Fri, Jan 15) pairs the Cotton and Fiesta winners."
+    note: "Lines are snapshots from Dec 14–17 (books differ by a point or so and keep moving); injury notes come from the teams' Wednesday availability reports, which update Thursday and Friday. The Orange Bowl semifinal (Thu, Jan 14) pairs the Rose and Peach winners; the Sugar Bowl (Fri, Jan 15) pairs the Cotton and Fiesta winners."
   },
 
   college: {
-    label:"College", tag:"NCAA", sub:"Bracket Week · Dec 11–14",
+    label:"College", tag:"NCAA", sub:"Playoff Weekend · Dec 18–19",
     gameOfWeek:{
-      tag:"CFP First Round · Next Saturday", when:"Sat, Dec 19 · 11:00 AM CT",
+      tag:"CFP First Round · Iowa's Debut", when:"Sat, Dec 19 · 11:00 AM CT",
       away:{name:"Iowa",rank:11}, home:{name:"Tennessee",rank:6}, day:"SAT", time:"11:00 AM", tv:"ABC/ESPN",
       venue:"Neyland Stadium · Knoxville, Tenn. (CFP seeds shown)",
       favored:"Tennessee", spread:"-4", ou:"37",
-      tidbit:"<b>Iowa's first Playoff game.</b> The No. 11 seed — the last at-large team in — visits No. 6 Tennessee (10–2) at Neyland Stadium. It's a clash of defense-first, run-first teams: the Vols are about 4-point favorites (they opened −6) and the ~37-point total is the lowest of the first round. The winner gets No. 3 Notre Dame in the Cotton Bowl on Jan 1."
+      tidbit:"<b>Iowa's first Playoff game.</b> The No. 11 seed visits No. 6 Tennessee (10–2) in a defense-first, run-first matchup: about 57% of the Vols' offensive yards come on the ground, and Iowa's defense is elite against the run. Tennessee is favored by 3.5–4.5 (ESPN's FPI: Tennessee by 3.9, 61%) and the ~37-point total is the lowest of the round. The Vols start George MacIntyre after freshman Faizon Brandon's season-ending knee injury; Iowa is without RB Kamari Moulton, WR KJ Parker and DB Tyler Brown. The winner gets No. 3 Notre Dame in the Cotton Bowl on Jan 1."
     },
     teams:[
       { key:"iowa", logo:"IOWA", name:"Iowa Hawkeyes", conf:"Big Ten", rank:11, record:"10–2", coach:"Kirk Ferentz", qb:"Hank Brown", pollName:"Iowa",
-        game:{ ha:"at", opp:"No. 6 Tennessee · CFP First Round (Sat, Dec 19)", day:"SAT", time:"11:00 AM", tv:"ABC/ESPN", venue:"Neyland Stadium · Knoxville", favored:"Tennessee", spread:"-4", ou:"37" },
-        blurb:"<b>In — as the No. 11 seed.</b> Iowa was the last at-large team into the 12-team field (ahead of USC) and draws a road date with No. 6 Tennessee. The Hawkeyes won their last five by a combined 147–41 behind QB Hank Brown and a stingy defense — a style built for a low-scoring game (total ~37). They're idle this weekend; safety Xavier Styles and RB LJ Phillips are expected back.",
+        game:{ ha:"at", opp:"No. 6 Tennessee · CFP First Round", day:"SAT", time:"11:00 AM", tv:"ABC/ESPN", venue:"Neyland Stadium · Knoxville", favored:"Tennessee", spread:"-4", ou:"37" },
+        blurb:"<b>Playoff debut.</b> The No. 11 seed — the last at-large team in — visits No. 6 Tennessee on Saturday. Iowa won its last five by a combined 147–41 behind QB Hank Brown and a defense that allows 11.8 points a game. The Hawkeyes list RB Kamari Moulton, WR KJ Parker and DB Tyler Brown out (WR Brody Schaffer questionable, DB Jacob Wallace probable); Tennessee will start QB George MacIntyre after Faizon Brandon's season-ending knee injury.",
         offense:[], defense:[],
         note:"",
         playoff:{
-          standing:"CFP No. 11 seed · AP No. 11 · 10–2", trend:"up",
-          trendText:"In the field — Iowa's first-ever Playoff berth, as the last at-large team (No. 11 seed). Next up: at No. 6 Tennessee on Dec 19.",
+          standing:"CFP No. 11 seed · AP No. 11 · 10–2", trend:"flat",
+          trendText:"Holding — Iowa is in the field and idle until Saturday; the odds below are for its first Playoff game.",
           bars:[
             {label:"Make the Playoff", scenario:true, disp:"IN — No. 11 seed", src:"CFP bracket revealed Sun, Dec 6", asOf:"Dec 6"},
-            {label:"Win at Tennessee (Dec 19)", lo:34, hi:37, disp:"~34–37%", src:"Kalshi 63% Tennessee; moneylines Iowa +164 to +185 (vig removed)", asOf:"Dec 7–10"},
-            {label:"Win the national title", lo:2, hi:2.4, disp:"~2%", src:"Sportsbook futures +4000 to +5000 (implied ~2.0–2.4% before vig)", asOf:"Dec 9–10"},
+            {label:"Win at Tennessee (Sat)", lo:34, hi:39, disp:"~34–39%", src:"ESPN FPI 39%; Kalshi 37% (Dec 7); moneylines Iowa +164 to +185 (~34–36% with the vig removed)", asOf:"Dec 7–16"},
+            {label:"Win the national title", lo:1, hi:2, disp:"~1–2%", src:"ESPN FPI 1.3%; A-to-Z 2%; Polymarket ~1%; sportsbook futures +4000 to +5000", asOf:"Dec 11–16"},
           ],
-          paths:["Win the trenches: Iowa's line has allowed just 13 sacks all season, the fewest in the Big Ten.","Keep it low-scoring — the ~37 total is the lowest of the round, and Iowa allows just 11.8 points a game.","Stop RB DeSean Bishop (1,066 yards, 13 TDs) and make Tennessee throw."],
-          threats:["A road game at Neyland Stadium against a defense averaging about four sacks a game (51 on the year).","Iowa was outrushed 160–39 in its loss to Ohio State — the kind of line-of-scrimmage game Tennessee's run-first offense (about 215 rushing yards a game) wants.","Win and it only gets harder: No. 3 Notre Dame awaits in the Cotton Bowl."],
-          note:"Win probabilities are market-implied ranges (Kalshi plus sportsbook moneylines, vig removed); title odds are implied from sportsbook futures. Iowa is idle until Dec 19."
+          paths:["Stop the run: about 57% of Tennessee's offensive yards come on the ground, and Iowa's defense is built to take that away.","Keep it low-scoring — the ~37 total is the lowest of the round, and Iowa allows just 11.8 points a game.","Protect Hank Brown: Iowa's line allowed only 13 sacks all season, the fewest in the Big Ten."],
+          threats:["A road game at Neyland Stadium against a pass rush with a program-record 51 sacks (about four a game).","Tennessee RB DeSean Bishop (1,066 yards, 13 TDs) is not on the Vols' availability report; Iowa is thin at running back with Moulton out.","Iowa was outrushed 160–39 in its loss to Ohio State — the kind of line-of-scrimmage game Tennessee wants.","Win and it only gets harder: No. 3 Notre Dame awaits in the Cotton Bowl."],
+          note:"Win probabilities are market- and model-implied ranges (ESPN FPI, Kalshi, sportsbook moneylines with the vig removed); title odds come from FPI, A-to-Z, Polymarket and sportsbook futures. Availability reports update Thursday and Friday."
         },
-        form:{ recent:[{opp:"Purdue",res:"W",score:"28–7"},{opp:"Illinois",res:"W",score:"34–17"},{opp:"Nebraska",res:"W",score:"31–7"}], upcoming:[{opp:"at No. 6 Tennessee (Dec 19)"}] } },
+        form:{ recent:[{opp:"Purdue",res:"W",score:"28–7"},{opp:"Illinois",res:"W",score:"34–17"},{opp:"Nebraska",res:"W",score:"31–7"}], upcoming:[{opp:"at No. 6 Tennessee (Sat, Dec 19)"}] } },
       { key:"isu", logo:"ISU", name:"Iowa State Cyclones", conf:"Big 12", rank:null, record:"6–6", coach:"Jimmy Rogers", qb:"Jaylen Raynor", pollName:null,
         game:{ ha:"vs", opp:"LSU · AutoZone Liberty Bowl (Sat, Jan 2)", day:"SAT", time:"6:30 PM", tv:"ABC", venue:"Simmons Bank Liberty Stadium · Memphis" },
-        blurb:"<b>Bowl-bound.</b> At 6–6 (4–5 in the Big 12), Iowa State accepted a Liberty Bowl bid and will meet LSU (7–5, 4–5 in the SEC) in Memphis. It's the Cyclones' fifth Liberty Bowl and Jimmy Rogers' first postseason game at ISU; LSU is led by first-year coach Lane Kiffin. The schools have met once before — LSU won the 1971 Sun Bowl, 33–15. Iowa State is idle until January.",
+        blurb:"<b>Bowl-bound, idle until January.</b> At 6–6 (4–5 in the Big 12), Iowa State meets LSU (7–5, 4–5 in the SEC) in the Liberty Bowl in Memphis. LSU, in Lane Kiffin's first season, lost three straight in November; QB Sam Leavitt has 3,250 passing yards and 21 TDs but 12 interceptions. It's the Cyclones' fifth Liberty Bowl and Jimmy Rogers' first postseason game at ISU.",
         offense:[], defense:[],
         note:"",
         playoff:{
@@ -567,93 +568,119 @@ const DATA = {
     pollPlaying:["Tennessee","Indiana","Texas Tech","BYU","Iowa","Texas","Boise State","Miami"],
     pollKey:"Playing in the CFP first round (Dec 18–19)",
     playoffRace:{
-      title:"CFP Bracket Briefing", sub:"Official field · revealed Dec 6",
+      title:"CFP First-Round Briefing", sub:"Dec 18–19 · campus sites",
       cols:[
-        {h:"The field", items:["<b>Byes (seeds 1–4):</b> Georgia, Utah (13–0), Notre Dame and Wake Forest (ACC champs).","<b>First round (5–12):</b> Texas, Tennessee, Miami, BYU, Indiana (Big Ten champs), Texas Tech, <b>Iowa</b> and Boise State (Pac-12 champs, the Group-of-5 bid).","<b>Iowa edged USC</b> for the final at-large spot."]},
-        {h:"What's on", items:["<b>This weekend:</b> Army–Navy (Sat, 2 p.m. CT, CBS) and the Heisman ceremony (Sat, 6 p.m. CT, ABC — finalists Jeremiah Smith, Devon Dampier, Gio Lopez, Darian Mensah). Bowl season opens Tue, Dec 15.","<b>Fri, Dec 18:</b> Indiana at BYU (7 p.m., ESPN).","<b>Sat, Dec 19:</b> Iowa at Tennessee (11 a.m., ABC/ESPN) · Boise State at Texas (2:30, TNT) · Texas Tech at Miami (6:30, TNT)."]},
-        {h:"Tyler's teams", items:["<b>Iowa (No. 11 seed)</b> is at No. 6 Tennessee; a win means the Cotton Bowl vs No. 3 Notre Dame (Jan 1).","<b>Iowa State (6–6)</b> is bowl-bound — Liberty Bowl vs LSU, Sat, Jan 2."]},
+        {h:"Games to know", items:["<b>Fri 7 p.m. CT (ESPN):</b> No. 9 Indiana at No. 8 BYU — BYU is now a ~1.5-point favorite; BYU DE Bodie Schoonover is out.","<b>Sat 11 a.m. (ABC/ESPN):</b> No. 11 Iowa at No. 6 Tennessee — Vols −3.5 to −4.5; Tennessee QB Faizon Brandon is out, George MacIntyre starts.","<b>Sat 2:30 (TNT):</b> No. 12 Boise State at No. 5 Texas — Texas −18.5 to −20.5.","<b>Sat 6:30 (TNT):</b> No. 10 Texas Tech at No. 7 Miami — Miami −6.5 to −7; the round's highest total (~64)."]},
+        {h:"The Castellanos question", items:["A Kentucky appeals court dissolved the injunction that had let Texas Tech QB Thomas Castellanos play; the CFP says Tech will <b>forfeit</b> if he plays while ineligible.","Tech's board chair says Castellanos will play anyway, and the school said it would seek a restraining order in Lubbock County on Thursday. The CFP management committee is reportedly weighing a forfeit.","No CFP game has been forfeited since the Playoff began in 2014. Status as of Thursday morning — check before kickoff."]},
+        {h:"Tyler's teams", items:["<b>Iowa (No. 11 seed)</b> is at No. 6 Tennessee on Saturday; a win means the Cotton Bowl vs No. 3 Notre Dame (Jan 1).","<b>Iowa State (6–6)</b> is idle — Liberty Bowl vs LSU, Sat, Jan 2."]},
       ],
-      note:"Format: 12 teams — five automatic bids (four conference champions plus the top Group-of-5 champion) and seven at-large; seeds 1–4 get first-round byes. First-round games are played on campus at the higher seed (Dec 18–19); the quarterfinals are the Fiesta (Dec 30), Peach, Cotton and Rose bowls (Jan 1); the semifinals are the Orange (Jan 14) and Sugar (Jan 15) bowls; and the title game is Mon, Jan 25 in Las Vegas."
+      note:"Format: 12 teams — five automatic bids (four conference champions plus the top Group-of-5 champion) and seven at-large; seeds 1–4 get first-round byes. First-round games are played on campus at the higher seed (Dec 18–19); the quarterfinals are the Fiesta (Dec 30), Peach, Cotton and Rose bowls (Jan 1); the semifinals are the Orange (Jan 14) and Sugar (Jan 15) bowls; and the title game is Mon, Jan 25 in Las Vegas. Last weekend: Army beat Navy 27–24 and Ohio State WR Jeremiah Smith won the Heisman."
     },
     games:[
-      {day:"SAT", time:"2:00 PM", tv:"CBS", away:{name:"Navy",rank:null}, home:{name:"Army",rank:null}, favored:null, spread:null, mustWatch:true, venue:"MetLife Stadium · East Rutherford, N.J.",
-        tidbit:"The 127th Army–Navy Game: Army (6–5) is already bowl-eligible, while Navy (5–6) needs the win to get to 6–6.", stats:["The line is split — Navy −2.5 at some books, Army −1.5 at others; total 36.5–40.5","Navy QB Jackson Gutierrez: 1,571 rushing yards, 23 rushing TDs and 1,000+ passing yards","Army QB Cale Hellums leads the Black Knights in both rushing (1,071) and passing (574) yards"], why:"A one-of-a-kind rivalry — with a bowl berth riding on it for Navy.",
-        matters:"Navy needs this win to reach six victories and bowl eligibility; Army is already eligible and playing for pride.", watch:"Whether Navy's Gutierrez can run the option the way he has all season against Army's defense.",
-        pick:{winner:"Navy", score:"24–20", conf:52, confLabel:"52% — toss-up", rationale:"A coin flip: Navy's quarterback is the best individual weapon on the field, but the rivalry and the low total (36.5–40.5) point to a close game."}},
-      {day:"SAT", time:"11:00 AM", tv:"ABC", away:{name:"Prairie View A&M",rank:null}, home:{name:"South Carolina State",rank:null}, favored:null, spread:null,
-        tidbit:"Celebration Bowl in Atlanta: Prairie View A&M vs South Carolina State, the HBCU national showcase."},
+      {day:"FRI", time:"10:00 AM", tv:"ESPN", away:{name:"UConn",rank:null}, home:{name:"Florida Atlantic",rank:null}, favored:null, spread:null,
+        tidbit:"Boca Raton Bowl: UConn vs Florida Atlantic at Flagler Credit Union Stadium."},
+      {conf:"SEC", day:"FRI", time:"1:30 PM", tv:"ESPN", away:{name:"Cincinnati",rank:null}, home:{name:"Alabama",rank:13}, favored:"Alabama", spread:null, venue:"Raymond James Stadium · Tampa",
+        tidbit:"Gasparilla Bowl: No. 13 Alabama (9–3) meets Cincinnati (6–6), which is led by interim coach Nic Cardwell.", stats:["Alabama is a double-digit favorite — books range from −11.5 to −15.5","Alabama leads the series 6–0, including the 2021 CFP semifinal","Alabama is the AP's No. 13 team and finished 6–3 in the SEC"], why:"A ranked SEC team in a bowl just outside the Playoff field.",
+        matters:"A bowl for Alabama, which just missed the 12-team field; Cincinnati is playing under an interim head coach.", watch:"How motivated Alabama is after missing the Playoff.",
+        pick:{winner:"Alabama", score:"31–17", conf:78, confLabel:"78%", rationale:"Alabama has far more talent than a 6–6 Cincinnati team under an interim coach; the only question is motivation."}},
+      {conf:"CFP", day:"FRI", time:"7:00 PM", tv:"ESPN", away:{name:"Indiana",rank:9}, home:{name:"BYU",rank:8}, favored:"BYU", spread:"-1.5", ou:"44", mustWatch:true, venue:"LaVell Edwards Stadium · Provo, Utah",
+        tidbit:"The Playoff opens in Provo: No. 9 Indiana, the Big Ten champion, visits No. 8 BYU, which has flipped from underdog to a slim favorite since the opening line (Indiana opened −2.5).", stats:["BYU about −1.5; total 43.5–44.5; moneylines BYU −120 to −128","Indiana was 5th nationally in scoring defense (13.8 points a game) entering the Big Ten title game; five of BYU's games went to overtime","BYU DE Bodie Schoonover, RB Sione Moa and DE Vincent Tautua are out; TEs Roger Saleapaga and Will Zundel are questionable"], why:"A Big Ten champion with an elite defense against a BYU team that wins close games.",
+        matters:"The winner heads to the Peach Bowl to face No. 1 Georgia.", watch:"Whether Indiana QB Josh Hoover protects the ball against a BYU team that thrives in tight games.", matchup:"Indiana's run defense (second nationally by PFF) vs BYU RB LJ Martin, the Big 12 Offensive Player of the Year.",
+        keys:{away:"Win on defense and avoid the turnovers that have dogged Hoover.", home:"Lean on LJ Martin and win the close-game fourth quarter at home."},
+        upset:"Indiana opened as the favorite — and is only about a 1.5-point underdog now — so this is a toss-up either way.",
+        pick:{winner:"BYU", score:"24–21", conf:52, confLabel:"52% — toss-up", rationale:"A coin flip: home field and a team that lives in close games, against an elite defense that has needed overtime twice."}},
+      {conf:"CFP", day:"SAT", time:"11:00 AM", tv:"ABC/ESPN", away:{name:"Iowa",rank:11}, home:{name:"Tennessee",rank:6}, favored:"Tennessee", spread:"-4", ou:"37", mustWatch:true, venue:"Neyland Stadium · Knoxville, Tenn.",
+        tidbit:"Iowa's first Playoff game: the No. 11 seed visits No. 6 Tennessee in a defense-first, run-first matchup with the round's lowest total.", stats:["Tennessee −3.5 to −4.5 (opened −6); total 36.5–37.5; ESPN FPI: Tennessee 61%","Tennessee QB Faizon Brandon is out (season-ending knee injury) — George MacIntyre starts (66.3%, 1,206 yards, 5 TDs)","Iowa out: RB Kamari Moulton, WR KJ Parker, DB Tyler Brown; WR Brody Schaffer questionable, DB Jacob Wallace probable","Tennessee out: TE Ethan Davis, WR Mike Matthews, RB Daune Morris, DL Tyree Weathersby, OL Nic Moore, OL Wendell Moe Jr.; RB Justin Baker questionable"], why:"The most Iowa-style Playoff matchup possible — and the first Playoff game in program history.",
+        matters:"The winner meets No. 3 Notre Dame in the Cotton Bowl on Jan 1; the loser's season ends.", watch:"Whether Iowa can stay on schedule against a pass rush that produced a program-record 51 sacks.", matchup:"Iowa's run defense vs Tennessee's ground game, which supplies about 57% of the Vols' offensive yards.",
+        keys:{away:"Protect Hank Brown, win the turnover battle and keep it a one-score game.", home:"Lean on RB DeSean Bishop (1,066 yards, 13 TDs) and let the pass rush tee off once Iowa is behind the sticks."},
+        upset:"At roughly one in three, Iowa is a live underdog: the lowest total of the round shrinks the number of possessions and the margin for error.",
+        pick:{winner:"Tennessee", score:"20–17", conf:57, confLabel:"57% — lean", rationale:"Tennessee is the better-rated team at home (FPI 61%, books about 64–66%), but a ~37 total and Iowa's run defense keep this within a field goal."}},
+      {conf:"CFP", day:"SAT", time:"2:30 PM", tv:"TNT", away:{name:"Boise State",rank:12}, home:{name:"Texas",rank:5}, favored:"Texas", spread:"-20", ou:"51.5", mustWatch:false, venue:"Darrell K Royal Stadium · Austin, Texas",
+        tidbit:"No. 12 Boise State — the Pac-12 champion and the Group-of-5 auto-bid — visits No. 5 Texas, a heavy favorite.", stats:["Texas −18.5 to −20.5; total about 51.5; moneyline Texas −1400","Boise State scores 39.7 a game (top 10) but allows 26.8 (93rd)","Texas (10–3) lost the SEC title game 34–17 to Georgia; its defense allowed 15.6 points a game (10th) before that game"], why:"A heavyweight against the Group-of-5 champion — Boise's offense is the only thing that can keep this close.",
+        matters:"The winner draws No. 4 Wake Forest in the Rose Bowl on Jan 1.", watch:"Whether Boise's top-10 scoring offense — RB Dylan Riley and QB Maddux Madsen — can stress a top-10 defense.",
+        upset:"At roughly +800, Boise State is a long shot; its offense is the only path.",
+        pick:{winner:"Texas", score:"34–17", conf:90, confLabel:"90%", rationale:"Texas has the far better defense and the home field; Boise's porous defense is the bigger problem."}},
+      {conf:"CFP", day:"SAT", time:"6:30 PM", tv:"TNT", away:{name:"Texas Tech",rank:10}, home:{name:"Miami",rank:7}, favored:"Miami", spread:"-6.5", ou:"64", mustWatch:true, venue:"Hard Rock Stadium · Miami Gardens, Fla.",
+        tidbit:"The round's highest total (~64) — and a cloud over Texas Tech: QB Thomas Castellanos was ruled ineligible after a Kentucky appeals court dissolved the injunction that let him play, and the CFP says Tech forfeits if he plays.", stats:["Miami −6.5 to −7; total 63.5–64.5 (lines were set before the full eligibility fallout and may move)","The CFP says Tech will forfeit if Castellanos plays while ineligible; Tech's board chair says he will play and the school said it would seek a restraining order Thursday","Miami is without CB OJ Frederique Jr.; ChaMar Brown is out for the year","Miami QB Darian Mensah led the nation in completion rate (3,317 yards, 29 TDs, 4 INTs in the regular season) for the No. 3 scoring offense (42.8)"], why:"Two high-scoring offenses and the biggest off-field story of the round.",
+        matters:"The winner plays No. 2 Utah in the Fiesta Bowl on Dec 30.", watch:"The courts and the CFP committee: whether Castellanos is allowed to play — and what happens if he does.",
+        upset:"Tech has the offense to make it a shootout, but the quarterback question could shape the game before kickoff.",
+        pick:{winner:"Miami", score:"38–30", conf:70, confLabel:"70%", rationale:"Miami has the most accurate passer in the country and the better-rated defense, and a forfeit would hand the Hurricanes the win anyway."}},
     ],
   },
 
   nfl: {
-    label:"NFL", tag:"NFL", sub:"Week 14 · Dec 10–14",
+    label:"NFL", tag:"NFL", sub:"Week 15 · Dec 17–21",
     gameOfWeek:{
-      away:{name:"Vikings"}, home:{name:"Patriots"}, day:"THU", time:"7:15 PM", tv:"Prime Video",
-      venue:"Gillette Stadium · Foxborough, Mass.",
-      favored:"Vikings", spread:"-5", ou:"39.5",
-      tidbit:"<b>Thursday night in Foxborough.</b> Tyler's Vikings (9–3) — fresh off a 30–17 win over Carolina, with Justin Jefferson's 13 catches for 219 yards — visit a 7–5 Patriots team that is down to backup QB Tommy DeVito after Drake Maye's fractured fibula. Minnesota is roughly a 5-point favorite (books range −4.5 to −5.5) with the total near 39.5."
+      away:{name:"Lions"}, home:{name:"Vikings"}, day:"SUN", time:"7:20 PM", tv:"NBC",
+      venue:"U.S. Bank Stadium · Minneapolis",
+      favored:"Vikings", spread:"-4", ou:"45",
+      tidbit:"<b>The NFC North on Sunday night.</b> Tyler's Vikings (10–3) host the Lions (10–3) with the division race in play — Detroit won the first meeting, and if the 11–2 Bears lose at Buffalo on Saturday night, this becomes a game for the division lead. Minnesota is about a 4-point favorite (books range −3.5 to −4.5) with the total near 45, and NFL.com's model puts the Vikings' division odds at 53% with a win and 8% with a loss."
     },
     teams:[
-      { key:"min", logo:"MIN", name:"Minnesota Vikings", conf:"NFC North", rank:null, record:"9–3", pollName:null,
-        game:{ ha:"at", opp:"New England Patriots", oppName:"Patriots", day:"THU", time:"7:15 PM", tv:"Prime Video", venue:"Gillette Stadium · Foxborough, Mass.", favored:"Vikings", spread:"-5", ou:"39.5" },
-        blurb:"<b>Rolling.</b> Minnesota beat Carolina 30–17 on Dec 6 — <b>Justin Jefferson caught 13 passes for 219 yards</b> and the Vikings led 20–0 at the half — to reach 9–3. Next comes a Thursday-night trip to Foxborough to face a 7–5 Patriots team that is down to <b>backup QB Tommy DeVito</b> (Drake Maye is out with a fractured fibula).",
+      { key:"min", logo:"MIN", name:"Minnesota Vikings", conf:"NFC North", rank:null, record:"10–3", pollName:null,
+        game:{ ha:"vs", opp:"Detroit Lions", oppName:"Lions", day:"SUN", time:"7:20 PM", tv:"NBC", venue:"U.S. Bank Stadium · Minneapolis", favored:"Vikings", spread:"-4", ou:"45" },
+        blurb:"<b>Grinding it out.</b> Minnesota won 10–9 at New England on Thursday night — Jordan Mason scored the touchdown, rookie Jacob Thomas intercepted Tommy DeVito in the final minute, and Brian Flores' defense held the Patriots to 193 yards — surviving three Kirk Cousins turnovers to reach 10–3. Now the Lions (10–3) come to U.S. Bank Stadium on Sunday night with the NFC North race in play; the Vikings hold the No. 6 seed.",
         note:"",
         playoff:{
-          standing:"NFC North T-2nd · 9–3 · wild-card seed", trend:"up",
-          trendText:"Up — a 30–17 win over Carolina moved Minnesota to 9–3 and pushed its playoff odds to roughly 96–98%.",
+          standing:"NFC North T-2nd · 10–3 · No. 6 seed", trend:"up",
+          trendText:"Up — a 10–9 win at New England moved Minnesota to 10–3 and its playoff odds to roughly 99%; the division race is still wide open behind the 11–2 Bears.",
           bars:[
-            {label:"Make the Playoffs", lo:96, hi:98, disp:"~96–98%", src:"Kalshi 96% (Dec 7); playoffpicture.org 97% (Dec 8); A-to-Z 97% (Dec 6); BetMGM −5000 (~98%)", asOf:"Dec 6–8"},
-            {label:"Win the NFC North", lo:28, hi:32, disp:"~28–32%", src:"playoffpicture.org 28% (Dec 8); A-to-Z 29% (Dec 6); Kalshi 32% (Dec 7) — the 10–2 Bears lead", asOf:"Dec 6–8"},
-            {label:"Win at New England (Thu)", lo:51, hi:68, disp:"~51–68%", src:"playoffpicture.org 51%; moneyline −237 (~68% with the vig removed)", asOf:"Dec 8–10"},
-            {label:"Current seed", scenario:true, disp:"No. 5–6 (wild card)", src:"Tied with Detroit at 9–3; the Lions hold the head-to-head so far", asOf:"Dec 7"},
+            {label:"Make the Playoffs", lo:99, hi:99.5, disp:"~99%+", src:"PFN Playoff Meter 99.5% (up from 98.2%); A-to-Z >99% — Minnesota can clinch as soon as this weekend", asOf:"Dec 11"},
+            {label:"Win the NFC North", lo:25, hi:36, disp:"~25–36%", src:"NFL.com 35%; RBSDM 36%; FTN 34%; A-to-Z 25%; FanDuel +195 (~31% with the vig removed) — the 11–2 Bears lead", asOf:"Dec 15–17"},
+            {label:"Beat Detroit (SNF)", scenario:true, disp:"Favored by ~4", src:"Vikings −3.5 to −4.5 at books; PFN gave Minnesota 54.8% (Dec 11)", asOf:"Dec 16–17"},
+            {label:"Current seed", scenario:true, disp:"No. 6 (wild card)", src:"Tied with Detroit at 10–3; the Lions hold the head-to-head tiebreaker so far", asOf:"Dec 15"},
           ],
-          paths:["Win at New England to reach 10–3 and keep pace with Chicago and Detroit.","Win the rematch with Detroit — the Lions took the first meeting and hold the tiebreaker edge for now.","Keep the offense rolling: Jefferson went for 13 catches and 219 yards against Carolina."],
-          threats:["Chicago (10–2) leads the division by a game and is a 17-point favorite this week.","Detroit (9–3) holds the head-to-head so far.","Green Bay, Seattle and the Rams are all 7–5 and chasing the last wild-card spot."],
-          note:"Probabilities are implied by public models and betting markets, shown as ranges. Standings are through Week 13."
+          paths:["Beat Detroit on Sunday night — NFL.com's model lifts Minnesota's division odds from 35% to 53% with a win.","Hope Chicago slips at Buffalo on Saturday: a Bears loss would make Sunday's game one for the division lead.","Keep the defense sharp — Brian Flores' unit held New England to 193 yards in the 10–9 win."],
+          threats:["A loss to Detroit would drop the division odds to about 8% (NFL.com) and strengthen the Lions' tiebreaker case.","Turnovers: Kirk Cousins had three in the 10–9 win at New England.","Injuries: Andrew Van Ginkel is out for the season (shoulder); WR Myles Price (groin) and WR Justin Jefferson (rest) were limited on Wednesday."],
+          note:"Probabilities are implied by public models and betting markets, shown as ranges. Standings are through Week 14; Wednesday's injury reports will update Friday."
         },
-        form:{ recent:[{opp:"Falcons",res:"W",score:"28–14"},{opp:"Panthers",res:"W",score:"30–17"}], upcoming:[{opp:"at Patriots (Thu, Dec 10)"}] } },
+        form:{ recent:[{opp:"Panthers",res:"W",score:"30–17"},{opp:"Patriots",res:"W",score:"10–9"}], upcoming:[{opp:"vs Lions (SNF, Dec 20)"}] } },
     ],
     playoffRace:{
-      title:"Playoff Picture — NFC North", sub:"Standings through Week 13",
+      title:"Playoff Picture — NFC North", sub:"Standings through Week 14",
       standings:{ title:"NFC North", cols:["W","L"], rows:[
-        {team:"Bears", vals:["10","2"]},
-        {team:"Lions", vals:["9","3"]},
-        {team:"Vikings", me:true, vals:["9","3"]},
-        {team:"Packers", vals:["7","5"]},
-      ], note:"Through Week 13. Chicago (10–2) leads after a 27–9 win over Jacksonville; Detroit (20–12 over Atlanta) and Minnesota (30–17 over Carolina) are tied at 9–3, with the Lions holding the head-to-head so far; Green Bay (33–20 over New Orleans) is 7–5 and holds the NFC's seventh seed." },
+        {team:"Bears", vals:["11","2"]},
+        {team:"Lions", vals:["10","3"]},
+        {team:"Vikings", me:true, vals:["10","3"]},
+        {team:"Packers", vals:["7","6"]},
+      ], note:"Through Week 14. Chicago (11–2) won its eighth straight, 29–23 at Miami; Detroit beat Tennessee 31–24 and Minnesota won 10–9 at New England, leaving the Lions and Vikings tied at 10–3 (Detroit holds the head-to-head tiebreaker so far, as the No. 5 seed; Minnesota is sixth). Green Bay fell 40–37 to Buffalo and is 7–6, one game behind Seattle (8–5) for the NFC's last wild-card spot." },
       cols:[
-        {h:"Bears in front", items:["<b>Chicago (10–2)</b> holds the NFC's No. 2 seed — and is a 17-point favorite at Miami on Sunday."]},
-        {h:"Vikings", items:["<b>Minnesota (9–3)</b> is tied with Detroit in the wild-card slots; the Lions hold the head-to-head so far. Odds to make the playoffs: ~96–98%."]},
-        {h:"This week", items:["<b>Vikings at Patriots (Thu)</b>; Titans at Lions; Bears at Dolphins; Bills at Packers (SNF)."]},
+        {h:"Bears in front", items:["<b>Chicago (11–2)</b> holds the NFC's No. 2 seed and visits Buffalo (11–2) on Saturday night. A Bears loss would make Sunday's Lions–Vikings game a fight for the division lead."]},
+        {h:"Vikings", items:["<b>Minnesota (10–3)</b> is the No. 6 seed and can clinch a playoff berth this week. NFC North odds: ~25–36% — NFL.com has 53% with a win over Detroit, 8% with a loss."]},
+        {h:"This week", items:["<b>Bears at Bills (Sat)</b>, <b>Lions at Vikings (Sun night)</b>, Dolphins at Packers (Sun)."]},
       ],
       note:"The NFC North could still send three teams to the playoffs. The Vikings' odds above are implied by public models / markets, shown as ranges."
     },
     games:[
-      {slot:"TNF", day:"THU", time:"7:15 PM", tv:"Prime Video", away:{name:"Vikings"}, home:{name:"Patriots"}, favored:"Vikings", spread:"-5", ou:"39.5", mustWatch:true, venue:"Gillette Stadium · Foxborough, Mass.",
-        tidbit:"Game of the week: Tyler's Vikings (9–3) visit the Patriots (7–5), who are starting backup QB Tommy DeVito.", stats:["Vikings favored by about 5 (books range −4.5 to −5.5); total 39.5","Patriots QB Drake Maye is out with a fractured fibula — Tommy DeVito starts","Jefferson: 13 catches for 219 yards in the 30–17 win over Carolina"], why:"A Thursday-night chance for Minnesota to reach 10–3 and keep the heat on Chicago and Detroit.",
-        matters:"A win moves Minnesota to 10–3 and keeps pace with Chicago (10–2) and Detroit (9–3); a loss lets the 7–5 pack (Green Bay, Seattle, the Rams) close in on the wild-card line.", watch:"Whether the Vikings' offense stays as explosive as it was in the first half against Carolina (up 20–0 at the break).",
-        pick:{winner:"Vikings", score:"24–17", conf:65, confLabel:"65%", rationale:"Minnesota is the more talented team and New England is on its backup QB, but a low total (39.5) leaves room for a closer game than the line suggests."}},
-      {day:"SUN", time:"12:00 PM", tv:"CBS", away:{name:"Bears"}, home:{name:"Dolphins"}, favored:"Bears", spread:"-17",
-        tidbit:"The NFC North-leading Bears (10–2) are 17-point road favorites — the biggest spread of the week."},
-      {day:"SUN", time:"12:00 PM", tv:"CBS", away:{name:"Falcons"}, home:{name:"Browns"}, favored:"Browns", spread:"-4.5"},
-      {day:"SUN", time:"12:00 PM", tv:"CBS", away:{name:"Saints"}, home:{name:"Panthers"}, favored:"Panthers", spread:"-5.5"},
-      {day:"SUN", time:"12:00 PM", tv:"CBS", away:{name:"Broncos"}, home:{name:"Jets"}, favored:"Broncos", spread:"-2.5"},
-      {day:"SUN", time:"12:00 PM", tv:"CBS", away:{name:"Texans"}, home:{name:"Commanders"}, favored:"Texans", spread:"-3.5"},
-      {day:"SUN", time:"12:00 PM", tv:"FOX", away:{name:"Chiefs"}, home:{name:"Bengals"}, favored:"Chiefs", spread:"-2.5"},
-      {day:"SUN", time:"12:00 PM", tv:"FOX", away:{name:"Buccaneers"}, home:{name:"Ravens"}, favored:"Ravens", spread:"-2.5"},
-      {day:"SUN", time:"12:00 PM", tv:"FOX", away:{name:"Titans"}, home:{name:"Lions"}, favored:"Lions", spread:"-8",
-        tidbit:"Detroit (9–3) hosts Tennessee in the week's highest-total game (about 54.5)."},
-      {day:"SUN", time:"12:00 PM", tv:"FOX", away:{name:"Colts"}, home:{name:"Eagles"}, favored:"Eagles", spread:"-2.5"},
-      {day:"SUN", time:"3:05 PM", tv:"CBS", away:{name:"Chargers"}, home:{name:"Raiders"}, favored:"Raiders", spread:"-3.5"},
-      {day:"SUN", time:"3:25 PM", tv:"FOX", away:{name:"Rams"}, home:{name:"49ers"}, favored:"49ers", spread:"-6.5",
-        tidbit:"The NFC's top seed (San Francisco, 11–1) hosts the 7–5 Rams, who are chasing a wild-card spot."},
-      {day:"SUN", time:"3:25 PM", tv:"FOX", away:{name:"Giants"}, home:{name:"Seahawks"}, favored:"Seahawks", spread:"-7"},
-      {slot:"SNF", day:"SUN", time:"7:20 PM", tv:"NBC", away:{name:"Bills"}, home:{name:"Packers"}, favored:"Bills", spread:"-2.5", ou:"49.5", mustWatch:true, venue:"Lambeau Field · Green Bay",
-        tidbit:"Sunday Night Football: Buffalo visits Green Bay, where the 7–5 Packers are holding the NFC's final wild-card spot.", stats:["Bills favored by 2.5; total about 49.5–50","Packers (7–5) hold the NFC's seventh seed after a 33–20 win over New Orleans","Vikings angle: a Packers loss widens Minnesota's wild-card cushion"], why:"A national-window game with playoff-seeding stakes on both sides.",
-        matters:"Green Bay (7–5) is clinging to the last NFC wild-card spot, so a loss would leave it exposed to the Rams and Seahawks (both 7–5).", watch:"How Green Bay's defense handles Buffalo's offense in a game with a ~50-point total.",
-        pick:{winner:"Bills", score:"27–24", conf:53, confLabel:"53% — lean", rationale:"Buffalo is the road favorite, but Green Bay at Lambeau with a playoff spot on the line makes this close to a coin flip."}},
-      {slot:"MNF", day:"MON", time:"7:15 PM", tv:"ESPN", away:{name:"Steelers"}, home:{name:"Jaguars"}, favored:"Jaguars", spread:"-6.5",
-        tidbit:"Monday Night Football caps Week 14 — Pittsburgh visits Jacksonville (Jaguars −6.5, total about 39)."},
+      {slot:"TNF", day:"THU", time:"7:15 PM", tv:"Prime Video", away:{name:"49ers"}, home:{name:"Chargers"}, favored:"49ers", spread:"-10.5", ou:"50.5", venue:"SoFi Stadium · Inglewood, Calif.",
+        tidbit:"Thursday Night Football: the NFC's top seed, San Francisco (12–1), which clinched the NFC West on Sunday, visits the Chargers.", stats:["49ers favored by 10.5–11.5; total 49.5–50.5","San Francisco beat the Rams 27–12 to win the NFC West — the NFL's first playoff berth of 2026"], why:"The NFC's best team in a primetime opener.",
+        pick:{winner:"49ers", score:"27–20", conf:70, confLabel:"70%", rationale:"San Francisco is a double-digit favorite and the NFC's best team, but a big spread on a short week leaves room for a closer game."}},
+      {day:"SAT", time:"4:00 PM", tv:"FOX", away:{name:"Seahawks"}, home:{name:"Eagles"}, favored:"Seahawks", spread:"-11.5",
+        tidbit:"Saturday doubleheader opener: 8–5 Seattle — the NFC's seventh seed — visits 4–9 Philadelphia, which is coming off a 27–0 loss (books range −9.5 to −11.5)."},
+      {day:"SAT", time:"7:20 PM", tv:"CBS", away:{name:"Bears"}, home:{name:"Bills"}, favored:"Bills", spread:"-2.5", mustWatch:true, venue:"Highmark Stadium · Orchard Park, N.Y.",
+        tidbit:"Saturday night: the 11–2 Bears — eight straight wins — visit the 11–2 Bills, who beat Green Bay 40–37 last week.", stats:["Bills favored by 2.5–3","Chicago won 29–23 at Miami; Caleb Williams threw two TDs, including a deflected 58-yarder to Luther Burden III","Vikings angle: a Bears loss makes Sunday night's Lions–Vikings game a fight for the NFC North lead"], why:"The NFC North leader's toughest test — and a Vikings-relevant swing.",
+        matters:"A Chicago loss would tighten the NFC North race; a win keeps the Bears in command with the NFC's No. 2 seed.", watch:"Whether Chicago's offense can keep up with Buffalo in a game between the two 11–2 teams.",
+        pick:{winner:"Bills", score:"27–24", conf:55, confLabel:"55% — lean", rationale:"Buffalo is the slight home favorite against a Bears team that has won eight straight; expect a one-score game either way."}},
+      {day:"SUN", time:"12:00 PM", tv:"FOX", away:{name:"Falcons"}, home:{name:"Commanders"}, favored:"Commanders", spread:"-5.5"},
+      {day:"SUN", time:"12:00 PM", tv:"CBS", away:{name:"Browns"}, home:{name:"Giants"}, favored:"Giants", spread:"-2.5"},
+      {day:"SUN", time:"12:00 PM", tv:"CBS", away:{name:"Colts"}, home:{name:"Titans"}, favored:null, spread:null},
+      {day:"SUN", time:"12:00 PM", tv:"CBS", away:{name:"Jaguars"}, home:{name:"Texans"}, favored:"Texans", spread:null},
+      {day:"SUN", time:"12:00 PM", tv:"CBS", away:{name:"Ravens"}, home:{name:"Steelers"}, favored:"Steelers", spread:"-2.5"},
+      {day:"SUN", time:"12:00 PM", tv:"", away:{name:"Dolphins"}, home:{name:"Packers"}, favored:"Packers", spread:"-13.5",
+        tidbit:"Green Bay (7–6), one game behind Seattle for the NFC's last wild-card spot, is a 13.5-point favorite over Miami."},
+      {day:"SUN", time:"12:00 PM", tv:"", away:{name:"Bengals"}, home:{name:"Panthers"}, favored:"Bengals", spread:"-3.5",
+        tidbit:"The highest total of the early window (about 55.5): Cincinnati visits NFC South-leading Carolina (7–6), which hung 52 on New Orleans last week."},
+      {day:"SUN", time:"12:00 PM", tv:"FOX", away:{name:"Saints"}, home:{name:"Buccaneers"}, favored:"Buccaneers", spread:"-6.5"},
+      {day:"SUN", time:"3:05 PM", tv:"", away:{name:"Jets"}, home:{name:"Cardinals"}, favored:"Jets", spread:"-3.5"},
+      {day:"SUN", time:"3:25 PM", tv:"", away:{name:"Cowboys"}, home:{name:"Rams"}, favored:"Rams", spread:"-3.5"},
+      {day:"SUN", time:"3:25 PM", tv:"CBS", away:{name:"Broncos"}, home:{name:"Raiders"}, favored:"Broncos", spread:"-5.5"},
+      {slot:"SNF", day:"SUN", time:"7:20 PM", tv:"NBC", away:{name:"Lions"}, home:{name:"Vikings"}, favored:"Vikings", spread:"-4", ou:"45", mustWatch:true, venue:"U.S. Bank Stadium · Minneapolis",
+        tidbit:"Game of the week: Tyler's Vikings (10–3) host the Lions (10–3) with the NFC North race in play.", stats:["Vikings favored by 3.5–4.5; total 45–45.5","NFL.com: Minnesota's division odds are 35% — 53% with a win, 8% with a loss; PFN gave the Vikings a 54.8% chance to win","Vikings: WR Myles Price (groin) and WR Justin Jefferson (rest) were limited Wednesday; Andrew Van Ginkel is out for the season (shoulder)","Lions: OTs Devin Cochran and Blake Miller (knees), DL Tyler Lacy and RB Sione Vaki did not practice Wednesday; RB Jahmyr Gibbs (ankle) is expected back"], why:"A division showdown between two 10–3 teams with seeding — and possibly the division lead — on the line.",
+        matters:"Minnesota can clinch a playoff spot, and NFL.com puts the swing in its division odds between about 53% (win) and 8% (loss); Detroit won the first meeting.", watch:"Whether Minnesota protects the football — Kirk Cousins had three turnovers in the 10–9 win at New England — against a Detroit team with injury concerns on its offensive line.",
+        pick:{winner:"Vikings", score:"24–21", conf:58, confLabel:"58% — lean", rationale:"Minnesota is the home favorite after a defensive effort that held New England to 193 yards, and Detroit's offensive line is banged up — but a divisional game between equals is likely a one-score affair."}},
+      {slot:"MNF", day:"MON", time:"7:15 PM", tv:"ESPN/ABC", away:{name:"Patriots"}, home:{name:"Chiefs"}, favored:"Chiefs", spread:"-10.5",
+        tidbit:"Monday Night Football closes Week 15 — New England (7–6) visits Kansas City, a double-digit favorite (total about 39).",
+        pick:{winner:"Chiefs", score:"24–13", conf:78, confLabel:"78%", rationale:"Kansas City is a double-digit home favorite against a Patriots offense that managed just 193 yards and no touchdowns last week."}},
     ],
   },
 
@@ -695,7 +722,7 @@ const DATA = {
       ], note:"Dowling Catholic repeated as Class 5A state champions, edging top-ranked Johnston 31–24 at the UNI-Dome on Nov 20 — the Maroons' 12th state title." },
       cols:[
         {h:"The champion", items:["<b>Dowling Catholic (12–1)</b> repeated as 5A champs, holding off Johnston 31–24 for a 12th state title."]},
-        {h:"Tyler's teams", items:["<b>Ankeny</b> finished 9–3 with a Final Four run; <b>Centennial</b> missed the playoffs. Both metro programs return strong cores for 2027."]},
+        {h:"Tyler's teams", items:["<b>Ankeny</b> finished 9–3 with a Final Four run; <b>Centennial</b> missed the playoffs. Ankeny's Dawson Whitinger and Centennial's Newman were named to the IFCA Class 5A all-state first team (Nov 23). Both metro programs return strong cores for 2027."]},
         {h:"Offseason", items:["The Iowa prep season is complete — the slate focuses on College and NFL until 2027."]},
       ],
       note:"Both finalists were Des Moines-metro programs. No public probability model exists for Iowa HS football, so we show the final result and bracket."
@@ -832,6 +859,7 @@ const DATA = {
         <div class="br-when"><span class="br-day">${esc(g.date)}</span><span>${esc(g.time)} CT</span>${g.tv?`<span class="br-tv">${esc(g.tv)}</span>`:""}</div>
         <div class="br-match"><span>${side(g.away)}</span><span class="at">at</span><span>${side(g.home)}</span></div>
         ${(g.line||g.ou)?`<div class="br-line">${[g.line,g.ou?"O/U "+g.ou:""].filter(Boolean).map(esc).join(" · ")}</div>`:""}
+        ${g.flag?`<div class="br-flag">${esc(g.flag)}</div>`:""}
         ${g.site?`<div class="br-site">${esc(g.site)}</div>`:""}</li>`).join("");
     const qf=(b.quarters.games||[]).map(g=>`<li class="br-g${g.me?' me':''}">
         <div class="br-when"><span class="br-day">${esc(g.date)}</span><span>${esc(g.bowl)}</span></div>
@@ -858,6 +886,7 @@ const DATA = {
     college:[
       {id:"all",label:"All games",test:()=>true},
       {id:"mw",label:"Must-watch",test:g=>g.mustWatch},
+      {id:"CFP",label:"Playoff",test:g=>g.conf==="CFP"},
       {id:"B1G",label:"Big Ten",test:g=>g.conf==="B1G"},
       {id:"SEC",label:"SEC",test:g=>g.conf==="SEC"},
       {id:"B12",label:"Big 12",test:g=>g.conf==="B12"},
@@ -928,13 +957,13 @@ const DATA = {
     if(g.favored) return `<span class="fav"><span class="lab">Fav</span> ${esc(g.favored)}</span>`;
     return "";
   }
-  function gameHTML(g,i){
+  function gameHTML(g,i,key){
     const hasMore = !!(g.stats||g.why||g.matters||g.watch||g.matchup||g.keys||g.upset||g.pick);
     const rich = !!(g.tidbit) && hasMore;
     const tags=[];
     if(g.mustWatch) tags.push(`<span class="tag mustwatch">Must-watch</span>`);
     if(g.slot) tags.push(`<span class="tag slot">${esc(g.slot)}</span>`);
-    if(g.conf) tags.push(`<span class="tag conf">${esc({B1G:"Big Ten",SEC:"SEC",B12:"Big 12",ACC:"ACC"}[g.conf]||g.conf)}</span>`);
+    if(g.conf) tags.push(`<span class="tag conf">${esc({B1G:"Big Ten",SEC:"SEC",B12:"Big 12",ACC:"ACC",CFP:"CFP · Round 1"}[g.conf]||g.conf)}</span>`);
     const altday = g.day&&!["SAT","SUN"].includes(g.day);
     const pv=[
       g.matters?`<div class="pv-b"><h5>Why it matters</h5><p>${esc(g.matters)}</p></div>`:"",
@@ -944,13 +973,13 @@ const DATA = {
       g.upset?`<div class="pv-b"><h5>Upset watch</h5><p>${esc(g.upset)}</p></div>`:"",
       g.pick?`<div class="pick"><div class="pk-top"><span class="pk-w"><span class="proj-tag">Projection</span>${esc(g.pick.winner)}</span>${g.pick.score?`<span class="pk-sc">${esc(g.pick.score)}</span>`:""}</div>${g.pick.rationale?`<div class="pk-rat">${esc(g.pick.rationale)}</div>`:""}${g.pick.conf!=null?`<div class="conf">Confidence <div class="conf-meter"><div class="conf-fill" style="width:${Math.max(5,Math.min(100,g.pick.conf))}%"></div></div> ${esc(g.pick.confLabel||(g.pick.conf+"%"))}</div>`:""}<div class="fact-note">Editorial projection — not a verified fact or betting advice.</div></div>`:"",
     ].join("");
-    const more = rich? `<div class="game-more" id="more-${i}" hidden>
+    const more = rich? `<div class="game-more" id="more-${key}-${i}" hidden>
         ${g.stats?`<ul class="qs">${g.stats.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
         ${g.ou?`<div class="ou">Over / Under ${esc(g.ou)}${g.venue?" · "+esc(g.venue):""}</div>`:(g.venue?`<div class="ou">${esc(g.venue)}</div>`:"")}
         ${g.why?`<div class="why"><b>Why watch</b>${esc(g.why)}</div>`:""}
         ${pv?`<div class="pv">${pv}</div>`:""}</div>`:"";
     return `<article class="game${g.mustWatch?' mw':''}${rich?'':' flat'}" data-i="${i}">
-      <button class="game-toggle" type="button"${rich?` aria-expanded="false" aria-controls="more-${i}"`:" disabled"}>
+      <button class="game-toggle" type="button"${rich?` aria-expanded="false" aria-controls="more-${key}-${i}"`:" disabled"}>
         <div class="g-row1">${g.day?`<span class="g-day${altday?' alt':''}">${esc(g.day)}</span>`:""}
           ${g.time?`<span class="g-time">${esc(g.time)} <span style="font-weight:400;font-size:11px;color:var(--muted)">CT</span></span>`:""}
           ${g.tv?`<span class="tv">${esc(g.tv)}</span>`:""}</div>
@@ -998,7 +1027,7 @@ const DATA = {
       ${raceHTML(L)}
       <section class="sec"><div class="sec-head"><h2>The Slate</h2><span class="note">${esc(L.sub)}</span><span class="rule"></span></div>
         ${controlsHTML(key,L)}
-        <div class="slate" data-grid="${key}">${(L.games||[]).map((g,i)=>gameHTML(g,i)).join("")||'<div class="empty">No games listed.</div>'}</div></section>
+        <div class="slate" data-grid="${key}">${(L.games||[]).map((g,i)=>gameHTML(g,i,key)).join("")||'<div class="empty">No games listed.</div>'}</div></section>
       ${pollHTML(L)}
     </section>`;
   }

@@ -33,6 +33,8 @@ Each **game** may add `matters, watch, matchup, keys{away,home}, upset, pick{win
 **Playoff-phase fields (optional):**
 
 - `bracket {title, sub, intro, first{h,sub,games[]}, quarters{h,sub,games[]}, path{h,steps[]}, note}` — the 12-team CFP bracket card, rendered on the front page under the Briefing. `first.games[]` = `{date,time,tv,away{seed,name},home{seed,name},line,ou,site,me?}`; `quarters.games[]` = `{date,bowl,top{seed,name},vs,site,me?}`; `path.steps[]` = `{when,what,sub?,cur?}` (Iowa's road). `me:true` gold-highlights Iowa's rows. Set `bracket: null` to hide it.
+- `bracket.first.games[].flag` — a one-line alert (key injury, eligibility ruling…) shown in red under that matchup.
+- `conf:"CFP"` on a `college.games[]` entry tags it "CFP · Round 1" and puts it under the **Playoff** filter; use `rank` for the CFP seed.
 - `iowaWatch: null` once Iowa's seed is locked — the scoreboard watch is replaced by the bracket card.
 - `gameOfWeek.tag` / `gameOfWeek.when` — override the hero's "Game of the Week" label and the date line when the featured game isn't this weekend (e.g. next week's Iowa playoff game).
 - `college.pollPlaying[]` / `college.pollKey` — which poll chips get the "playing" dot and what the key says (default: ranked teams playing this weekend).

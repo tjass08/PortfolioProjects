@@ -129,6 +129,24 @@
         {"game": "Navy @ Army", "pick": "Navy 24-20", "confidence": 52},
         {"game": "Bills @ Packers (SNF)", "pick": "Bills 27-24", "confidence": 53}
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "week": "Week 16",
+      "weekend": "Dec 17-21, 2026",
+      "file": "2026-12-17-week16.html",
+      "note": "Playoff weekend. Iowa (10-2, No. 11 seed) makes its first-ever Playoff appearance at No. 6 Tennessee on Sat Dec 19 (11 a.m. CT, ABC/ESPN; Vols -3.5 to -4.5, total ~37; Tennessee QB Faizon Brandon out so George MacIntyre starts; Iowa RB Kamari Moulton, WR KJ Parker and DB Tyler Brown out). The rest of the CFP first round: Indiana at BYU (Fri), Boise State at Texas, and Texas Tech at Miami (Tech QB Thomas Castellanos ruled ineligible; forfeit threat unresolved). Iowa State (6-6) idle until the Liberty Bowl vs LSU (Jan 2). Vikings (10-3) won 10-9 at New England and host the Lions (10-3) on SNF with the NFC North in play (NFL.com: division odds 53% with a win, 8% with a loss); Bears (11-2) visit Buffalo Saturday. Last week: Army beat Navy 27-24 and Jeremiah Smith won the Heisman. Iowa HS offseason. Fixed expandable-card ids that collided across leagues.",
+      "picks": [
+        {"game": "Iowa @ Tennessee (CFP R1)", "pick": "Tennessee 20-17", "confidence": 57},
+        {"game": "Indiana @ BYU (CFP R1)", "pick": "BYU 24-21", "confidence": 52},
+        {"game": "Boise State @ Texas (CFP R1)", "pick": "Texas 34-17", "confidence": 90},
+        {"game": "Texas Tech @ Miami (CFP R1)", "pick": "Miami 38-30", "confidence": 70},
+        {"game": "Cincinnati vs Alabama (Gasparilla Bowl)", "pick": "Alabama 31-17", "confidence": 78},
+        {"game": "49ers @ Chargers (TNF)", "pick": "49ers 27-20", "confidence": 70},
+        {"game": "Bears @ Bills", "pick": "Bills 27-24", "confidence": 55},
+        {"game": "Lions @ Vikings (SNF)", "pick": "Vikings 24-21", "confidence": 58},
+        {"game": "Patriots @ Chiefs (MNF)", "pick": "Chiefs 24-13", "confidence": 78}
+      ]
     }
   ]
 }
